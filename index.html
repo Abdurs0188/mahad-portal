@@ -168,31 +168,40 @@
     /* Calendar view */
     .cal-header-card {
       background:linear-gradient(125deg,#102344 0%,#1b3d68 100%);
-      color:#fff;border-radius:20px;padding:22px 26px;margin-bottom:22px;
-      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-      box-shadow:0 14px 34px rgba(16,35,68,.14);
+      color:#fff;border-radius:16px;padding:14px 20px;margin-bottom:12px;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+      box-shadow:0 10px 26px rgba(16,35,68,.12);
     }
-    .cal-header-card h1 {color:#fff;font-size:clamp(20px,3vw,26px);margin:0 0 4px;font-family:inherit;font-weight:800}
-    .cal-header-card p {margin:0;color:#c5d4e7;font-size:13px}
-    .cal-tz-badge {background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+    .cal-header-card h1 {color:#fff;font-size:clamp(17px,2.4vw,21px);margin:0 0 2px;font-family:inherit;font-weight:800}
+    .cal-header-card p {margin:0;color:#c5d4e7;font-size:12px}
+    .cal-tz-badge {background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
 
-    .calendar-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+    .cal-key-bar {
+      background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;
+      margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+      box-shadow:0 3px 10px rgba(20,42,75,.03);font-size:11px;font-weight:650;
+    }
+    .cal-key-bar strong {font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy);margin-right:2px}
+    .cal-key-item {display:flex;align-items:center;gap:6px}
+    .cal-swatch {width:14px;height:11px;border-radius:3px;flex:0 0 14px;border:1px solid rgba(0,0,0,.1)}
+
+    .calendar-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
     .cal-month {
-      background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
-      box-shadow:0 4px 16px rgba(20,42,75,.04);
+      background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;
+      box-shadow:0 3px 10px rgba(20,42,75,.035);
     }
     .cal-month-title {
-      background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:800;
-      padding:9px 10px;letter-spacing:.2px;
+      background:var(--navy);color:#fff;text-align:center;font-size:11px;font-weight:800;
+      padding:5px 6px;letter-spacing:.15px;
     }
-    .cal-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+    .cal-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}
     .cal-table th {
-      background:#6b21a8;color:#fff;font-size:10px;font-weight:700;padding:6px 2px;
+      background:#6b21a8;color:#fff;font-size:8.5px;font-weight:700;padding:3px 1px;
       text-align:center;border:1px solid rgba(255,255,255,.15);
     }
     .cal-table td {
-      text-align:center;padding:6px 2px;border:1px solid #eef2f7;font-weight:600;
-      color:var(--ink);font-variant-numeric:tabular-nums;position:relative;
+      text-align:center;padding:3px 1px;border:1px solid #eef2f7;font-weight:600;
+      color:var(--ink);font-variant-numeric:tabular-nums;position:relative;line-height:1.25;
     }
     .cal-table td.empty {background:#fafbfd}
     .cal-table td.ev-class {background:#1d6fa5;color:#fff;font-weight:700}
@@ -204,23 +213,20 @@
     .cal-table td.ev-complete {background:#e2e8f0;color:#94a3b8}
     .cal-table td.is-today {outline:2.5px solid #10b981;outline-offset:-2.5px;z-index:1}
 
-    .cal-bottom-grid {display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
     .cal-card {
-      background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;
+      background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;
       box-shadow:0 4px 16px rgba(20,42,75,.04);
     }
-    .cal-card h3 {margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.9px;color:var(--navy)}
-    .cal-key-list {display:grid;gap:8px;font-size:12px;font-weight:600}
-    .cal-key-item {display:flex;align-items:center;gap:10px}
-    .cal-swatch {width:22px;height:16px;border-radius:4px;flex:0 0 22px;border:1px solid rgba(0,0,0,.08)}
-    .cal-events-table {width:100%;border-collapse:collapse;font-size:12px}
-    .cal-events-table td {padding:7px 8px;border-bottom:1px solid #eef2f7;vertical-align:top}
+    .cal-card h3 {margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--navy)}
+    .cal-events-table {width:100%;border-collapse:collapse;font-size:11.5px}
+    .cal-events-table td {padding:5px 8px;border-bottom:1px solid #eef2f7;vertical-align:top}
     .cal-events-table tr:last-child td {border-bottom:0}
     .cal-events-table td:first-child {font-weight:750;color:var(--navy);white-space:nowrap;width:155px}
-    .cal-note {margin-top:12px;font-size:11px;color:var(--muted);line-height:1.5}
+    .cal-note {margin-top:10px;font-size:11px;color:var(--muted);line-height:1.45}
 
-    @media(max-width:960px){.calendar-grid{grid-template-columns:repeat(2,1fr)}.cal-bottom-grid{grid-template-columns:1fr}}
-    @media(max-width:600px){.calendar-grid{grid-template-columns:1fr}}
+    @media(max-width:1020px){.calendar-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:640px){.calendar-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:420px){.calendar-grid{grid-template-columns:1fr}}
     @media(max-width:850px){
       .classes{grid-template-columns:repeat(2,1fr)}
       .topbar{flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
@@ -346,27 +352,23 @@
         </div>
         <div class="cal-tz-badge" id="cal-tz-badge">New York (EST / EDT)</div>
       </div>
+      <div class="cal-key-bar" aria-label="Calendar key">
+        <strong>Key:</strong>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#1d6fa5"></span><span>Class day</span></div>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#6d28d9"></span><span>Orientation</span></div>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#dc2626"></span><span>Holiday (no class)</span></div>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#cbd5e1"></span><span>Winter Break</span></div>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#9ca3af"></span><span>Ramadan break</span></div>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#eab308"></span><span>Exam day</span></div>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#ffffff"></span><span>No class</span></div>
+        <div class="cal-key-item"><span class="cal-swatch" style="background:#e2e8f0"></span><span>Year 1 complete</span></div>
+      </div>
       <div class="calendar-grid" id="calendar-grid"></div>
-      <div class="cal-bottom-grid">
-        <div class="cal-card">
-          <h3>Key</h3>
-          <div class="cal-key-list">
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#1d6fa5"></span><span>Class day</span></div>
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#6d28d9"></span><span>Orientation Day</span></div>
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#dc2626"></span><span>Holiday — no class</span></div>
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#cbd5e1"></span><span>Winter Break</span></div>
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#9ca3af"></span><span>Ramadan break</span></div>
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#eab308"></span><span>Exam day</span></div>
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#ffffff"></span><span>White — no class</span></div>
-            <div class="cal-key-item"><span class="cal-swatch" style="background:#e2e8f0"></span><span>Year 1 complete</span></div>
-          </div>
-        </div>
-        <div class="cal-card">
-          <h3>Holidays, Breaks &amp; Exams</h3>
-          <table class="cal-events-table" id="cal-events-table"></table>
-          <p class="cal-note" id="cal-class-times"></p>
-          <p class="cal-note">Islamic dates are approximate and may shift by a day depending on moon sighting. Only holidays that fall on a class day are shown.</p>
-        </div>
+      <div class="cal-card">
+        <h3>Holidays, Breaks &amp; Exams</h3>
+        <table class="cal-events-table" id="cal-events-table"></table>
+        <p class="cal-note" id="cal-class-times"></p>
+        <p class="cal-note">Islamic dates are approximate and may shift by a day depending on moon sighting. Only holidays that fall on a class day are shown.</p>
       </div>
     </div>
   </main>
