@@ -151,6 +151,76 @@
     .current .countdown-pill {background:#edf4fc;color:var(--navy)}
     .countdown-dot {width:6px;height:6px;border-radius:50%;background:#75dfa3;flex:0 0 6px}
     .live-footnote {margin-top:14px;color:#b9cbe0;font-size:11px;position:relative;z-index:1}
+
+    /* Live panel event themes */
+    .live-panel.event-holiday {background:linear-gradient(125deg,#7f1d1d 0%,#991b1b 100%)}
+    .live-panel.event-holiday .live-dot, .live-panel.event-holiday .countdown-dot {background:#fca5a5}
+    .live-panel.event-exam {background:linear-gradient(125deg,#78350f 0%,#b45309 100%)}
+    .live-panel.event-exam .live-dot, .live-panel.event-exam .countdown-dot {background:#fde047}
+    .live-panel.event-winter {background:linear-gradient(125deg,#1e3a5f 0%,#334155 100%)}
+    .live-panel.event-winter .live-dot, .live-panel.event-winter .countdown-dot {background:#93c5fd}
+    .live-panel.event-ramadan {background:linear-gradient(125deg,#713f12 0%,#a16207 100%)}
+    .live-panel.event-ramadan .live-dot, .live-panel.event-ramadan .countdown-dot {background:#fde68a}
+    .live-panel.event-orientation {background:linear-gradient(125deg,#4c1d95 0%,#6d28d9 100%)}
+    .live-panel.event-orientation .live-dot, .live-panel.event-orientation .countdown-dot {background:#ddd6fe}
+    .live-panel.event-complete {background:linear-gradient(125deg,#334155 0%,#475569 100%)}
+
+    /* Calendar view */
+    .cal-header-card {
+      background:linear-gradient(125deg,#102344 0%,#1b3d68 100%);
+      color:#fff;border-radius:20px;padding:22px 26px;margin-bottom:22px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      box-shadow:0 14px 34px rgba(16,35,68,.14);
+    }
+    .cal-header-card h1 {color:#fff;font-size:clamp(20px,3vw,26px);margin:0 0 4px;font-family:inherit;font-weight:800}
+    .cal-header-card p {margin:0;color:#c5d4e7;font-size:13px}
+    .cal-tz-badge {background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+
+    .calendar-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+    .cal-month {
+      background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+      box-shadow:0 4px 16px rgba(20,42,75,.04);
+    }
+    .cal-month-title {
+      background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:800;
+      padding:9px 10px;letter-spacing:.2px;
+    }
+    .cal-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+    .cal-table th {
+      background:#6b21a8;color:#fff;font-size:10px;font-weight:700;padding:6px 2px;
+      text-align:center;border:1px solid rgba(255,255,255,.15);
+    }
+    .cal-table td {
+      text-align:center;padding:6px 2px;border:1px solid #eef2f7;font-weight:600;
+      color:var(--ink);font-variant-numeric:tabular-nums;position:relative;
+    }
+    .cal-table td.empty {background:#fafbfd}
+    .cal-table td.ev-class {background:#1d6fa5;color:#fff;font-weight:700}
+    .cal-table td.ev-orientation {background:#6d28d9;color:#fff;font-weight:700}
+    .cal-table td.ev-holiday {background:#dc2626;color:#fff;font-weight:700}
+    .cal-table td.ev-winter {background:#cbd5e1;color:#1e293b;font-weight:700}
+    .cal-table td.ev-ramadan {background:#9ca3af;color:#fff;font-weight:700}
+    .cal-table td.ev-exam {background:#eab308;color:#1e293b;font-weight:800}
+    .cal-table td.ev-complete {background:#e2e8f0;color:#94a3b8}
+    .cal-table td.is-today {outline:2.5px solid #10b981;outline-offset:-2.5px;z-index:1}
+
+    .cal-bottom-grid {display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+    .cal-card {
+      background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;
+      box-shadow:0 4px 16px rgba(20,42,75,.04);
+    }
+    .cal-card h3 {margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.9px;color:var(--navy)}
+    .cal-key-list {display:grid;gap:8px;font-size:12px;font-weight:600}
+    .cal-key-item {display:flex;align-items:center;gap:10px}
+    .cal-swatch {width:22px;height:16px;border-radius:4px;flex:0 0 22px;border:1px solid rgba(0,0,0,.08)}
+    .cal-events-table {width:100%;border-collapse:collapse;font-size:12px}
+    .cal-events-table td {padding:7px 8px;border-bottom:1px solid #eef2f7;vertical-align:top}
+    .cal-events-table tr:last-child td {border-bottom:0}
+    .cal-events-table td:first-child {font-weight:750;color:var(--navy);white-space:nowrap;width:155px}
+    .cal-note {margin-top:12px;font-size:11px;color:var(--muted);line-height:1.5}
+
+    @media(max-width:960px){.calendar-grid{grid-template-columns:repeat(2,1fr)}.cal-bottom-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.calendar-grid{grid-template-columns:1fr}}
     @media(max-width:850px){
       .classes{grid-template-columns:repeat(2,1fr)}
       .topbar{flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
@@ -181,8 +251,13 @@
       <div class="brand-title" lang="ar" dir="rtl">اللَّهُمَّ اجْعَلْنِي مِفْتَاحًا لِلْخَيْرِ<small>Traditional Islamic Learning Program</small></div>
     </div>
     <div class="topbar-right">
-      <div class="tz-switcher" role="tablist" aria-label="Select timezone">
-        <span class="tz-slider" aria-hidden="true"></span>
+      <div class="tz-switcher" id="view-switcher" role="tablist" aria-label="Switch view">
+        <span class="tz-slider" id="view-slider" aria-hidden="true"></span>
+        <button type="button" class="tz-btn" role="tab" data-view="classes" aria-selected="true">Classes</button>
+        <button type="button" class="tz-btn" role="tab" data-view="calendar" aria-selected="false">Calendar</button>
+      </div>
+      <div class="tz-switcher" id="tz-switcher" role="tablist" aria-label="Select timezone">
+        <span class="tz-slider" id="tz-slider" aria-hidden="true"></span>
         <button type="button" class="tz-btn" role="tab" data-tz="ny" aria-selected="true">New York</button>
         <button type="button" class="tz-btn" role="tab" data-tz="uae" aria-selected="false">UAE</button>
         <button type="button" class="tz-btn" role="tab" data-tz="india" aria-selected="false">India</button>
@@ -192,6 +267,7 @@
   </header>
 
   <main>
+    <div id="classes-view">
     <section class="intro">
       <div class="eyebrow">Your classroom hub</div>
       <h1>اللَّهُمَّ اجْعَلْنِي مِفْتَاحًا لِلْخَيْرِ</h1>
@@ -260,6 +336,39 @@
         <div class="schedule-caption"><b>Schedule reference</b><span>Use the class links above to enter each online classroom.</span></div>
       </div>
     </section>
+    </div>
+
+    <div id="calendar-view" hidden>
+      <div class="cal-header-card">
+        <div>
+          <h1>eMahad Foundation Course — Year 1 Calendar</h1>
+          <p id="cal-subtitle">Aug 2026 – Jan 2028 · Adjusted for New York time</p>
+        </div>
+        <div class="cal-tz-badge" id="cal-tz-badge">New York (EST / EDT)</div>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <div class="cal-bottom-grid">
+        <div class="cal-card">
+          <h3>Key</h3>
+          <div class="cal-key-list">
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#1d6fa5"></span><span>Class day</span></div>
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#6d28d9"></span><span>Orientation Day</span></div>
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#dc2626"></span><span>Holiday — no class</span></div>
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#cbd5e1"></span><span>Winter Break</span></div>
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#9ca3af"></span><span>Ramadan break</span></div>
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#eab308"></span><span>Exam day</span></div>
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#ffffff"></span><span>White — no class</span></div>
+            <div class="cal-key-item"><span class="cal-swatch" style="background:#e2e8f0"></span><span>Year 1 complete</span></div>
+          </div>
+        </div>
+        <div class="cal-card">
+          <h3>Holidays, Breaks &amp; Exams</h3>
+          <table class="cal-events-table" id="cal-events-table"></table>
+          <p class="cal-note" id="cal-class-times"></p>
+          <p class="cal-note">Islamic dates are approximate and may shift by a day depending on moon sighting. Only holidays that fall on a class day are shown.</p>
+        </div>
+      </div>
+    </div>
   </main>
   <footer>Traditional Islamic Learning Program · 2026<br><span class="author-credit">Author: Abdurrahmaan Shaikh</span></footer>
 
@@ -386,20 +495,20 @@
 
     let currentTzKey = detectDefaultTzKey();
 
-    function getPartsFormatter(tz) {
-      return new Intl.DateTimeFormat("en-US", {
+    function getTzNow(tz) {
+      const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: tz, weekday:"short", year:"numeric", month:"short", day:"numeric",
         hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
-      });
-    }
-
-    function getTzNow(tz) {
-      const p = Object.fromEntries(getPartsFormatter(tz).formatToParts(new Date()).map(x => [x.type,x.value]));
+      }).formatToParts(new Date());
+      const p = Object.fromEntries(parts.map(x => [x.type,x.value]));
+      const monthNum = new Intl.DateTimeFormat("en-US", { timeZone: tz, month:"2-digit" }).format(new Date());
+      const dayNum = String(p.day).padStart(2, "0");
       return {
         day: weekdayNumber[p.weekday],
         hour: +p.hour,
         minute: +p.minute,
         second: +p.second,
+        isoDate: `${p.year}-${monthNum}-${dayNum}`,
         date: `${p.weekday}, ${p.month} ${p.day}, ${p.year}`
       };
     }
@@ -450,11 +559,18 @@
     }
 
     function positionSlider() {
-      const activeBtn = document.querySelector(`.tz-btn[data-tz="${currentTzKey}"]`);
-      const slider = document.querySelector(".tz-slider");
-      if (!activeBtn || !slider) return;
-      slider.style.width = `${activeBtn.offsetWidth}px`;
-      slider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+      const activeTzBtn = document.querySelector(`#tz-switcher .tz-btn[data-tz="${currentTzKey}"]`);
+      const tzSlider = document.getElementById("tz-slider");
+      if (activeTzBtn && tzSlider) {
+        tzSlider.style.width = `${activeTzBtn.offsetWidth}px`;
+        tzSlider.style.transform = `translateX(${activeTzBtn.offsetLeft - 4}px)`;
+      }
+      const activeViewBtn = document.querySelector(`#view-switcher .tz-btn[data-view="${currentView}"]`);
+      const viewSlider = document.getElementById("view-slider");
+      if (activeViewBtn && viewSlider) {
+        viewSlider.style.width = `${activeViewBtn.offsetWidth}px`;
+        viewSlider.style.transform = `translateX(${activeViewBtn.offsetLeft - 4}px)`;
+      }
     }
 
     function setTimezone(key) {
@@ -475,11 +591,207 @@
       img.alt = cfg.scheduleAlt;
 
       renderLive();
+      if (currentView === "calendar") renderCalendar();
+    }
+
+    let currentView = "classes";
+
+    const CALENDAR_MONTHS = [
+      [2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2027,0],
+      [2027,1],[2027,2],[2027,3],[2027,4],[2027,5],[2027,6],
+      [2027,7],[2027,8],[2027,9],[2027,10],[2027,11],[2028,0]
+    ];
+
+    const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    const TZ_CAL_META = {
+      ny: {
+        badge: "New York (EST / EDT)",
+        subtitle: "Aug 2026 – Jan 2028 · Adjusted for New York time (Thu, Fri, Sat)",
+        classDays: [4, 5, 6],
+        classTimes: "Class times (NY): Thursday 11:00 AM – 2:00 PM | Friday 9:30 PM – 12:30 AM | Saturday 9:30 PM – 12:30 AM",
+        events: [
+          ["30 – 31 Oct 2026", "Ijtima (Fri & Sat)"],
+          ["3 Dec 2026", "UAE National Day"],
+          ["15 – 31 Dec 2026", "Winter Break"],
+          ["4 – 6 Feb 2027", "Term A exams"],
+          ["8 Feb – 11 Mar 2027", "Ramadan & Eid al-Fitr break"],
+          ["13 – 18 May 2027", "Eid al-Adha holidays"],
+          ["5 Jun 2027", "Islamic New Year"],
+          ["5 – 7 Aug 2027", "Term B exams"],
+          ["2 Dec 2027", "UAE National Day"],
+          ["15 – 31 Dec 2027", "Winter Break"],
+          ["31 Dec 2027", "New Year's Eve (UAE New Year)"],
+          ["20 – 22 Jan 2028", "Term C exams — Year 1 ends"]
+        ]
+      },
+      uae: {
+        badge: "UAE (GST)",
+        subtitle: "Aug 2026 – Jan 2028 · UAE local time (Thu, Sat, Sun)",
+        classDays: [4, 6, 0],
+        classTimes: "Class times (UAE): Thursday 8:00 – 11:00 PM | Saturday 6:30 – 9:30 AM | Sunday 6:30 – 9:30 AM",
+        events: [
+          ["31 Oct – 1 Nov 2026", "Ijtima (Sat & Sun)"],
+          ["3 Dec 2026", "UAE National Day"],
+          ["15 – 31 Dec 2026", "Winter Break"],
+          ["4 – 7 Feb 2027", "Term A exams"],
+          ["8 Feb – 11 Mar 2027", "Ramadan & Eid al-Fitr break"],
+          ["13 – 18 May 2027", "Eid al-Adha holidays"],
+          ["6 Jun 2027", "Islamic New Year"],
+          ["5 – 8 Aug 2027", "Term B exams"],
+          ["2 Dec 2027", "UAE National Day"],
+          ["15 – 31 Dec 2027", "Winter Break"],
+          ["1 Jan 2028", "New Year"],
+          ["20 – 23 Jan 2028", "Term C exams — Year 1 ends"]
+        ]
+      },
+      india: {
+        badge: "India (IST)",
+        subtitle: "Aug 2026 – Jan 2028 · Adjusted for India time (Thu, Sat, Sun)",
+        classDays: [4, 6, 0],
+        classTimes: "Class times (India): Thursday 9:30 PM – 12:30 AM | Saturday 8:00 – 11:00 AM | Sunday 8:00 – 11:00 AM",
+        events: [
+          ["31 Oct – 1 Nov 2026", "Ijtima (Sat & Sun)"],
+          ["3 Dec 2026", "UAE National Day"],
+          ["15 – 31 Dec 2026", "Winter Break"],
+          ["4 – 7 Feb 2027", "Term A exams"],
+          ["8 Feb – 11 Mar 2027", "Ramadan & Eid al-Fitr break"],
+          ["13 – 18 May 2027", "Eid al-Adha holidays"],
+          ["6 Jun 2027", "Islamic New Year"],
+          ["5 – 8 Aug 2027", "Term B exams"],
+          ["2 Dec 2027", "UAE National Day"],
+          ["15 – 31 Dec 2027", "Winter Break"],
+          ["1 Jan 2028", "New Year"],
+          ["20 – 23 Jan 2028", "Term C exams — Year 1 ends"]
+        ]
+      }
+    };
+
+    function getCalendarEvent(isoDate, tzKey) {
+      if (isoDate < "2026-08-01") return { type: "none", label: "Before term start" };
+      if (isoDate >= "2028-01-24") return { type: "complete", label: "Year 1 complete", noClass: true };
+
+      // Orientation
+      if (tzKey === "ny" && isoDate === "2026-07-31") return { type: "orientation", label: "Orientation Day", noClass: true };
+      if (tzKey !== "ny" && isoDate === "2026-08-01") return { type: "orientation", label: "Orientation Day", noClass: true };
+
+      // Winter Breaks
+      if ((isoDate >= "2026-12-15" && isoDate <= "2026-12-31") || (isoDate >= "2027-12-15" && isoDate <= "2027-12-31")) {
+        return { type: "winter", label: "Winter Break", noClass: true };
+      }
+      // Ramadan & Eid al-Fitr break
+      if (isoDate >= "2027-02-08" && isoDate <= "2027-03-11") {
+        return { type: "ramadan", label: "Ramadan & Eid al-Fitr break", noClass: true };
+      }
+      // Eid al-Adha holidays
+      if (isoDate >= "2027-05-13" && isoDate <= "2027-05-18") {
+        return { type: "holiday", label: "Eid al-Adha holidays", noClass: true };
+      }
+      // UAE National Day
+      if (isoDate === "2026-12-03" || isoDate === "2027-12-02") {
+        return { type: "holiday", label: "UAE National Day", noClass: true };
+      }
+      // Ijtima
+      if (tzKey === "ny" && (isoDate === "2026-10-30" || isoDate === "2026-10-31")) {
+        return { type: "holiday", label: "Ijtima (Fri & Sat)", noClass: true };
+      }
+      if (tzKey !== "ny" && (isoDate === "2026-10-31" || isoDate === "2026-11-01")) {
+        return { type: "holiday", label: "Ijtima (Sat & Sun)", noClass: true };
+      }
+      // Islamic New Year
+      if ((tzKey === "ny" && isoDate === "2027-06-05") || (tzKey !== "ny" && isoDate === "2027-06-06")) {
+        return { type: "holiday", label: "Islamic New Year", noClass: true };
+      }
+      // New Year 2028
+      if (tzKey !== "ny" && isoDate === "2028-01-01") {
+        return { type: "holiday", label: "New Year", noClass: true };
+      }
+      // Exams
+      if ((tzKey === "ny" && isoDate >= "2027-02-04" && isoDate <= "2027-02-06") ||
+          (tzKey !== "ny" && isoDate >= "2027-02-04" && isoDate <= "2027-02-07")) {
+        return { type: "exam", label: "Term A exams" };
+      }
+      if ((tzKey === "ny" && isoDate >= "2027-08-05" && isoDate <= "2027-08-07") ||
+          (tzKey !== "ny" && isoDate >= "2027-08-05" && isoDate <= "2027-08-08")) {
+        return { type: "exam", label: "Term B exams" };
+      }
+      if ((tzKey === "ny" && isoDate >= "2028-01-20" && isoDate <= "2028-01-22") ||
+          (tzKey !== "ny" && isoDate >= "2028-01-20" && isoDate <= "2028-01-23")) {
+        return { type: "exam", label: "Term C exams — Year 1 ends" };
+      }
+
+      // Regular class day check
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      if (TZ_CAL_META[tzKey].classDays.includes(dow)) {
+        return { type: "class", label: "Class day" };
+      }
+      return { type: "none", label: "No class scheduled" };
+    }
+
+    function renderCalendar() {
+      const meta = TZ_CAL_META[currentTzKey];
+      const now = getTzNow(TIMEZONES[currentTzKey].tz);
+      document.getElementById("cal-subtitle").textContent = meta.subtitle;
+      document.getElementById("cal-tz-badge").textContent = meta.badge;
+      document.getElementById("cal-class-times").textContent = meta.classTimes;
+
+      const grid = document.getElementById("calendar-grid");
+      grid.innerHTML = CALENDAR_MONTHS.map(([year, month]) => {
+        const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay(); // 0=Sun..6=Sat
+        const mondayStartOffset = (firstDow + 6) % 7; // Mon=0..Sun=6
+        const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+        let cells = "";
+        for (let i = 0; i < mondayStartOffset; i++) cells += `<td class="empty"></td>`;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const ev = getCalendarEvent(iso, currentTzKey);
+          const cls = ev.type !== "none" ? `ev-${ev.type}` : "";
+          const todayCls = iso === now.isoDate ? " is-today" : "";
+          cells += `<td class="${cls}${todayCls}" title="${ev.label}">${day}</td>`;
+        }
+        const totalCells = mondayStartOffset + daysInMonth;
+        const trailing = (7 - (totalCells % 7)) % 7;
+        for (let i = 0; i < trailing; i++) cells += `<td class="empty"></td>`;
+
+        const rows = [];
+        const cellMatches = cells.match(/<td[\s\S]*?<\/td>/g) || [];
+        for (let i = 0; i < cellMatches.length; i += 7) {
+          rows.push(`<tr>${cellMatches.slice(i, i + 7).join("")}</tr>`);
+        }
+
+        return `<div class="cal-month">
+          <div class="cal-month-title">${MONTH_NAMES[month]} ${year}</div>
+          <table class="cal-table">
+            <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+            <tbody>${rows.join("")}</tbody>
+          </table>
+        </div>`;
+      }).join("");
+
+      document.getElementById("cal-events-table").innerHTML = meta.events
+        .map(([date, desc]) => `<tr><td>${date}</td><td>${desc}</td></tr>`)
+        .join("");
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll("#view-switcher .tz-btn").forEach(btn => {
+        btn.setAttribute("aria-selected", String(btn.dataset.view === view));
+      });
+      document.getElementById("classes-view").hidden = (view !== "classes");
+      document.getElementById("calendar-view").hidden = (view !== "calendar");
+      positionSlider();
+      if (view === "calendar") renderCalendar();
     }
 
     function renderLive() {
       const cfg = TIMEZONES[currentTzKey];
       const now = getTzNow(cfg.tz);
+      const calEv = getCalendarEvent(now.isoDate, currentTzKey);
+      const livePanel = document.querySelector(".live-panel");
+      livePanel.className = "live-panel" + (calEv.type !== "none" && calEv.type !== "class" ? ` event-${calEv.type}` : "");
+
       const nowMins = now.hour*60 + now.minute + now.second/60;
       const active = [];
       const upcoming = [];
@@ -509,6 +821,25 @@
       document.getElementById("current-date").textContent = `${now.date} · ${cfg.clockSuffix}`;
 
       const host = document.getElementById("live-content");
+
+      if (calEv.noClass) {
+        const nextInfo = getNextClassInfo(cfg.schedule, now);
+        const nextText = nextInfo ? `Next regular schedule: ${nextInfo.dayLabel} · ${rangeLabel(nextInfo.item)}` : "";
+        host.innerHTML = `<div class="live-empty" style="margin-top:22px">
+          <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:6px">There is no class today</div>
+          <div style="font-size:14px;font-weight:650;color:#fde68a">Reason: ${calEv.label}</div>
+          ${nextText ? `<div style="font-size:12px;margin-top:10px;opacity:.85">${nextText}</div>` : ""}
+        </div>`;
+        return;
+      }
+
+      if (calEv.type === "exam" && !uniqueActive.length) {
+        host.innerHTML = `<div class="live-empty" style="margin-top:22px">
+          <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:6px">Exam Day — ${calEv.label}</div>
+          <div style="font-size:13px;color:#fef3c7">Check your eMahad Campus portal for exam instructions and timing.</div>
+        </div>`;
+        return;
+      }
 
       if (uniqueActive.length) {
         const activeMarkup = uniqueActive.map(item => {
@@ -581,12 +912,16 @@
       }
     }
 
-    document.querySelectorAll(".tz-btn").forEach(btn => {
+    document.querySelectorAll("#tz-switcher .tz-btn").forEach(btn => {
       btn.addEventListener("click", () => setTimezone(btn.dataset.tz));
+    });
+    document.querySelectorAll("#view-switcher .tz-btn").forEach(btn => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
     });
     window.addEventListener("resize", positionSlider);
 
     setTimezone(currentTzKey);
+    setView("classes");
     setInterval(renderLive, 1000);
   </script>
 </body>
