@@ -3,311 +3,1666 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101f3d">
+  <meta name="theme-color" content="#F5F7FA">
   <link rel="icon" type="image/png" href="assets/bismillah.png">
   <link rel="apple-touch-icon" href="assets/bismillah.png">
   <title>اللَّهُمَّ اجْعَلْنِي مِفْتَاحًا لِلْخَيْرِ</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mahad_portal_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "light" || saved === "dark") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0D12" : "#F5F7FA");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <style>
+    /* =========================================================
+       Dual-Theme Apple Liquid Glass Token System
+       ========================================================= */
     :root {
-      --navy:#102344; --navy2:#18365d; --ink:#17243a; --muted:#718096;
-      --paper:#f5f7fb; --line:#e6ebf2; --white:#fff;
-      --shadow:0 18px 50px rgba(19,39,70,.09);
-    }
-    * { box-sizing:border-box }
-    body {
-      margin:0; min-height:100vh; color:var(--ink);
-      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-      background:radial-gradient(circle at 85% 0%,#e5eefb 0,transparent 32%),var(--paper);
-    }
-    .topbar {
-      min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:16px;
-      padding:10px clamp(20px,5vw,72px); background:rgba(255,255,255,.88);
-      border-bottom:1px solid var(--line); backdrop-filter:blur(12px);
-      position:sticky; top:0; z-index:20;
-    }
-    .brand {display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.3px;min-width:0}
-    .brand-mark {
-      width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--navy);
-      color:#fff;display:grid;place-items:center;font-size:19px;
-      box-shadow:0 7px 18px rgba(16,35,68,.2)
-    }
-    .brand small {display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;margin-top:3px}
-    .brand-title {font-size:20px;font-weight:800;letter-spacing:0;color:var(--navy);line-height:1.15;font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", serif}
+      color-scheme: light;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
-    .topbar-right {display:flex;align-items:center;gap:10px;flex-shrink:0}
+      /* Background Canvas */
+      --bg-canvas: #F5F7FA;
+      --bg-gradient: linear-gradient(155deg, rgba(245, 247, 250, 0.35) 0%, rgba(232, 240, 252, 0.45) 52%, rgba(243, 245, 250, 0.35) 100%);
+
+      /* Primary Glass Surfaces (Cards, Modals, Hero Panels) */
+      --glass-primary: rgba(255, 255, 255, 0.72);
+      --glass-primary-hover: rgba(255, 255, 255, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-hover: rgba(255, 255, 255, 0.98);
+      --glass-outer-line: rgba(15, 23, 42, 0.06);
+      --glass-rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.03);
+      --glass-shadow-hover: 0 20px 48px rgba(15, 23, 42, 0.12), 0 4px 14px rgba(15, 23, 42, 0.05);
+
+      /* Secondary / Floating Glass (Topbar, Pills, Sub-slots) */
+      --glass-secondary: rgba(255, 255, 255, 0.56);
+      --glass-secondary-border: rgba(255, 255, 255, 0.76);
+      --glass-topbar: rgba(248, 250, 253, 0.66);
+      --glass-control: rgba(232, 238, 248, 0.62);
+      --glass-control-border: rgba(255, 255, 255, 0.82);
+      --glass-slider-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 248, 255, 0.88));
+      --glass-slider-shadow: 0 3px 10px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1);
+
+      /* Slot & Nested Glass */
+      --slot-bg: rgba(255, 255, 255, 0.48);
+      --slot-border: rgba(255, 255, 255, 0.72);
+      --slot-current-bg: rgba(255, 255, 255, 0.88);
+      --slot-current-border: rgba(10, 132, 255, 0.28);
+      --next-item-bg: rgba(241, 245, 252, 0.68);
+      --next-item-border: rgba(15, 23, 42, 0.06);
+
+      /* Typography & Contrast (WCAG AA+) */
+      --ink: #0f172a;
+      --heading: #102344;
+      --muted: #475569;
+      --subtle: #64748b;
+      --eyebrow: #005ec4;
+
+      /* Accents */
+      --accent: #007aff;
+      --accent-strong: #005ecb;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --accent-ink: #ffffff;
+      --btn-primary-bg: linear-gradient(180deg, #163360 0%, #102344 100%);
+      --btn-primary-hover: linear-gradient(180deg, #1e437a 0%, #15305c 100%);
+      --btn-primary-shadow: 0 6px 18px rgba(16, 35, 68, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+      /* Specular & Ambient Orbs (Light Blue Cursor Hue) */
+      --specular-sheen-core: rgba(56, 152, 255, 0.24);
+      --specular-sheen-mid: rgba(125, 200, 255, 0.14);
+      --specular-sheen-edge: rgba(186, 230, 253, 0.05);
+      --cursor-glow: radial-gradient(circle, rgba(56, 152, 255, 0.22) 0%, rgba(125, 200, 255, 0.10) 42%, transparent 72%);
+      --orb-1: radial-gradient(circle, rgba(125, 190, 255, 0.56) 0%, rgba(186, 230, 253, 0.24) 48%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(196, 181, 253, 0.48) 0%, rgba(221, 214, 254, 0.20) 48%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(153, 246, 228, 0.44) 0%, rgba(167, 243, 208, 0.18) 48%, transparent 72%);
+
+      /* Modals & Inputs */
+      --backdrop-scrim: rgba(15, 23, 42, 0.32);
+      --input-bg: rgba(248, 250, 253, 0.78);
+      --input-bg-focus: rgba(255, 255, 255, 0.96);
+      --input-border: rgba(15, 23, 42, 0.12);
+      --divider: rgba(15, 23, 42, 0.08);
+      --toast-bg: rgba(16, 35, 68, 0.88);
+      --toast-ink: #ffffff;
+
+      /* Calendar surfaces (kept lightweight for 60fps 18-month scrolling) */
+      --cal-card-bg: rgba(255, 255, 255, 0.76);
+      --cal-card-border: rgba(255, 255, 255, 0.88);
+      --cal-month-head: rgba(16, 35, 68, 0.92);
+      --cal-month-th: rgba(91, 33, 182, 0.88);
+      --cal-cell-border: rgba(15, 23, 42, 0.07);
+      --cal-cell-empty: rgba(241, 245, 249, 0.55);
+
+      /* Live Status */
+      --live-dot: #10b981;
+      --live-dot-ring: rgba(16, 185, 129, 0.22);
+      --live-tint: linear-gradient(135deg, rgba(0, 122, 255, 0.07) 0%, rgba(99, 102, 241, 0.04) 100%);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+
+      /* Background Canvas */
+      --bg-canvas: #0B0D12;
+      --bg-gradient: linear-gradient(155deg, rgba(11, 13, 18, 0.25) 0%, rgba(16, 22, 34, 0.38) 52%, rgba(12, 16, 24, 0.25) 100%);
+
+      /* Primary Glass Surfaces */
+      --glass-primary: rgba(24, 28, 38, 0.68);
+      --glass-primary-hover: rgba(30, 35, 48, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-hover: rgba(255, 255, 255, 0.26);
+      --glass-outer-line: rgba(255, 255, 255, 0.08);
+      --glass-rim-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.28);
+      --glass-shadow-hover: 0 26px 64px rgba(0, 0, 0, 0.62), 0 6px 20px rgba(56, 152, 255, 0.10);
+
+      /* Secondary / Floating Glass */
+      --glass-secondary: rgba(24, 28, 38, 0.52);
+      --glass-secondary-border: rgba(255, 255, 255, 0.11);
+      --glass-topbar: rgba(14, 17, 25, 0.68);
+      --glass-control: rgba(14, 18, 28, 0.62);
+      --glass-control-border: rgba(255, 255, 255, 0.12);
+      --glass-slider-bg: linear-gradient(180deg, rgba(56, 152, 255, 0.34), rgba(10, 132, 255, 0.24));
+      --glass-slider-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+
+      /* Slot & Nested Glass */
+      --slot-bg: rgba(255, 255, 255, 0.05);
+      --slot-border: rgba(255, 255, 255, 0.11);
+      --slot-current-bg: rgba(56, 152, 255, 0.14);
+      --slot-current-border: rgba(96, 165, 250, 0.38);
+      --next-item-bg: rgba(255, 255, 255, 0.055);
+      --next-item-border: rgba(255, 255, 255, 0.08);
+
+      /* Typography & Contrast (WCAG AA+) */
+      --ink: #f1f5f9;
+      --heading: #ffffff;
+      --muted: #a3b1c6;
+      --subtle: #8b9bb4;
+      --eyebrow: #7cc4ff;
+
+      /* Accents */
+      --accent: #3898ff;
+      --accent-strong: #60a5fa;
+      --accent-soft: rgba(56, 152, 255, 0.18);
+      --accent-ink: #ffffff;
+      --btn-primary-bg: linear-gradient(180deg, #2b8eff 0%, #0a74e6 100%);
+      --btn-primary-hover: linear-gradient(180deg, #429dff 0%, #1582f5 100%);
+      --btn-primary-shadow: 0 8px 22px rgba(10, 132, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+      /* Specular & Ambient Orbs (Light Blue Cursor Hue) */
+      --specular-sheen-core: rgba(110, 185, 255, 0.20);
+      --specular-sheen-mid: rgba(56, 152, 255, 0.10);
+      --specular-sheen-edge: rgba(14, 165, 233, 0.03);
+      --cursor-glow: radial-gradient(circle, rgba(56, 152, 255, 0.20) 0%, rgba(96, 165, 250, 0.08) 44%, transparent 72%);
+      --orb-1: radial-gradient(circle, rgba(37, 99, 235, 0.25) 0%, rgba(56, 152, 255, 0.09) 50%, transparent 72%);
+      --orb-2: radial-gradient(circle, rgba(99, 102, 241, 0.21) 0%, rgba(139, 92, 246, 0.07) 50%, transparent 72%);
+      --orb-3: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, rgba(56, 189, 248, 0.06) 50%, transparent 72%);
+
+      /* Modals & Inputs */
+      --backdrop-scrim: rgba(4, 6, 12, 0.62);
+      --input-bg: rgba(12, 16, 24, 0.68);
+      --input-bg-focus: rgba(18, 24, 36, 0.90);
+      --input-border: rgba(255, 255, 255, 0.14);
+      --divider: rgba(255, 255, 255, 0.10);
+      --toast-bg: rgba(28, 34, 48, 0.88);
+      --toast-ink: #f8fafc;
+
+      /* Calendar surfaces */
+      --cal-card-bg: rgba(24, 28, 38, 0.72);
+      --cal-card-border: rgba(255, 255, 255, 0.12);
+      --cal-month-head: rgba(30, 41, 66, 0.95);
+      --cal-month-th: rgba(109, 40, 217, 0.82);
+      --cal-cell-border: rgba(255, 255, 255, 0.07);
+      --cal-cell-empty: rgba(255, 255, 255, 0.025);
+
+      /* Live Status */
+      --live-dot: #30d158;
+      --live-dot-ring: rgba(48, 209, 88, 0.22);
+      --live-tint: linear-gradient(135deg, rgba(56, 152, 255, 0.11) 0%, rgba(99, 102, 241, 0.06) 100%);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background-color: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Seamless 300ms Light/Dark Theme Crossfade */
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning .topbar,
+    html.theme-transitioning .glass-surface,
+    html.theme-transitioning .glass-secondary,
+    html.theme-transitioning .tz-switcher,
+    html.theme-transitioning .tz-slider,
+    html.theme-transitioning .tz-btn,
+    html.theme-transitioning .year-pill,
+    html.theme-transitioning .theme-toggle,
+    html.theme-transitioning .live-slot,
+    html.theme-transitioning .next-item,
+    html.theme-transitioning .countdown-pill,
+    html.theme-transitioning .class-icon,
+    html.theme-transitioning .recordings-icon,
+    html.theme-transitioning .join,
+    html.theme-transitioning .cal-month,
+    html.theme-transitioning .cal-table td,
+    html.theme-transitioning .cal-key-bar,
+    html.theme-transitioning .footer-feedback-btn,
+    html.theme-transitioning .modal-card,
+    html.theme-transitioning .modal-body input,
+    html.theme-transitioning .modal-body select,
+    html.theme-transitioning .modal-body textarea,
+    html.theme-transitioning h1,
+    html.theme-transitioning h2,
+    html.theme-transitioning h3,
+    html.theme-transitioning p,
+    html.theme-transitioning small,
+    html.theme-transitioning span {
+      transition:
+        background-color 300ms ease,
+        color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease !important;
+    }
+
+    /* =========================================================
+       Ambient Background Canvas & Drifting Orbs
+       ========================================================= */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    .orb-1 {
+      width: clamp(380px, 48vw, 680px);
+      height: clamp(380px, 48vw, 680px);
+      top: -14%;
+      left: 6%;
+      background: var(--orb-1);
+      animation: orbDrift1 21s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: clamp(340px, 44vw, 620px);
+      height: clamp(340px, 44vw, 620px);
+      top: 18%;
+      right: -8%;
+      background: var(--orb-2);
+      animation: orbDrift2 24s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: clamp(320px, 40vw, 560px);
+      height: clamp(320px, 40vw, 560px);
+      bottom: -16%;
+      left: 28%;
+      background: var(--orb-3);
+      animation: orbDrift3 19s ease-in-out infinite alternate;
+    }
+
+    .cursor-hue {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 440px;
+      margin: -220px 0 0 -220px;
+      border-radius: 50%;
+      background: var(--cursor-glow);
+      filter: blur(28px);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      transform: translate3d(-999px, -999px, 0);
+      transition: opacity 260ms var(--ease-spring);
+      z-index: 1;
+    }
+
+    @keyframes orbDrift1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(42px, 28px, 0) scale(1.06); }
+      100% { transform: translate3d(-24px, 52px, 0) scale(0.96); }
+    }
+    @keyframes orbDrift2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-46px, 32px, 0) scale(1.08); }
+      100% { transform: translate3d(-18px, -36px, 0) scale(0.95); }
+    }
+    @keyframes orbDrift3 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(34px, -30px, 0) scale(1.05); }
+      100% { transform: translate3d(-38px, -14px, 0) scale(0.97); }
+    }
+
+    /* =========================================================
+       Pointer-Tracking Specular Glass Surfaces
+       ========================================================= */
+    .glass-surface {
+      background: var(--glass-primary);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim-highlight), var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 260ms var(--ease-spring),
+        border-color 260ms var(--ease-spring),
+        box-shadow 260ms var(--ease-spring),
+        background-color 260ms var(--ease-spring);
+    }
+
+    .glass-reactive::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--specular-sheen-core) 0%,
+        var(--specular-sheen-mid) 36%,
+        var(--specular-sheen-edge) 58%,
+        transparent 74%
+      );
+      opacity: var(--sheen-opacity, 0);
+      transition: opacity 280ms var(--ease-spring);
+      z-index: 1;
+    }
+
+    .glass-reactive > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-secondary {
+      background: var(--glass-secondary);
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      border: 1px solid var(--glass-secondary-border);
+      box-shadow: var(--glass-rim-highlight), 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    /* =========================================================
+       Topbar Navigation & Pill Controls
+       ========================================================= */
+    .topbar {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px clamp(16px, 3vw, 44px);
+      background: var(--glass-topbar);
+      border-bottom: 1px solid var(--glass-secondary-border);
+      box-shadow: var(--glass-rim-highlight), 0 6px 24px rgba(15, 23, 42, 0.05);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      letter-spacing: -.3px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 12px;
+      background: var(--btn-primary-bg);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: var(--btn-primary-shadow);
+    }
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: var(--heading);
+      line-height: 1.15;
+      font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", serif;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .tz-switcher {
-      position:relative; display:inline-flex; align-items:center; padding:4px;
-      background:#edf2f8; border:1px solid #dde6f2; border-radius:999px;
-      user-select:none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      background: var(--glass-control);
+      border: 1px solid var(--glass-control-border);
+      border-radius: 9999px;
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+      user-select: none;
     }
     .tz-slider {
-      position:absolute; top:4px; left:4px; height:calc(100% - 8px);
-      background:var(--navy); border-radius:999px;
-      box-shadow:0 4px 12px rgba(16,35,68,.22);
-      transition:transform .28s cubic-bezier(.22,1,.36,1), width .28s cubic-bezier(.22,1,.36,1);
-      pointer-events:none;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      background: var(--glass-slider-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 9999px;
+      box-shadow: var(--glass-slider-shadow);
+      transition: transform 320ms var(--ease-spring), width 320ms var(--ease-spring);
+      pointer-events: none;
     }
     .tz-btn {
-      position:relative; z-index:1; appearance:none; border:0; background:transparent;
-      color:#49617e; font-family:inherit; font-size:12px; font-weight:700;
-      padding:7px 14px; border-radius:999px; cursor:pointer; white-space:nowrap;
-      transition:color .2s ease;
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 220ms var(--ease-spring), transform 110ms var(--ease-spring);
     }
-    .tz-btn:hover {color:var(--navy)}
-    .tz-btn[aria-selected="true"] {color:#fff}
-    .tz-btn:focus-visible {outline:2px solid #4a7ebb;outline-offset:2px}
+    .tz-btn:hover { color: var(--heading); }
+    .tz-btn:active { transform: scale(0.97); }
+    .tz-btn[aria-selected="true"] { color: var(--heading); }
+    :root[data-theme="dark"] .tz-btn[aria-selected="true"] { color: #ffffff; }
+    .tz-btn:focus-visible,
+    .theme-toggle:focus-visible,
+    .footer-feedback-btn:focus-visible,
+    .join:focus-visible,
+    .recordings-banner:focus-visible,
+    .modal-btn:focus-visible,
+    .modal-close:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-    .year-pill {font-size:13px;font-weight:650;color:#38516f;background:#edf2f8;padding:9px 14px;border-radius:999px;white-space:nowrap}
-    .brand-name {font-size:19px;font-weight:800;letter-spacing:0}
-    main {width:min(1120px,calc(100% - 36px));margin:42px auto 64px}
-    .intro {margin-bottom:26px}
-    .eyebrow {color:#54749b;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
-    h1 {font-size:clamp(28px,4vw,42px);letter-spacing:0;line-height:1.35;margin:9px 0 10px;color:var(--navy);font-family:"Noto Naskh Arabic","Amiri","Segoe UI",serif}
-    .subtitle {color:var(--muted);font-size:15px;margin:0}
-    .recordings-banner {
-      display:flex;align-items:center;gap:14px;padding:15px 18px;margin:22px 0 30px;
-      background:#fff;border:1px solid #dfe8f3;border-radius:16px;text-decoration:none;
-      color:var(--navy);box-shadow:0 5px 18px rgba(20,42,75,.045);transition:.2s ease;
+    .year-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--heading);
+      background: var(--glass-secondary);
+      border: 1px solid var(--glass-secondary-border);
+      box-shadow: var(--glass-rim-highlight);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      white-space: nowrap;
     }
-    .recordings-banner:hover {transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cbd9ea}
-    .recordings-icon {width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#eaf2fb;color:#244b7b;display:grid;place-items:center;font-size:16px}
-    .recordings-copy {display:flex;flex-direction:column;gap:3px;min-width:0}
-    .recordings-copy strong {font-size:14px;font-weight:800}
-    .recordings-copy small {font-size:12px;color:var(--muted)}
-    .recordings-open {margin-left:auto;white-space:nowrap;color:#315c8d;font-size:12px;font-weight:750}
-    .section-heading {display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 16px}
-    h2 {font-size:20px;letter-spacing:-.45px;margin:0;color:var(--navy)}
-    .section-note {font-size:13px;color:var(--muted)}
-    .classes {display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-    .class-card {
-      --accent:#8ab7e8; --tint:#edf5ff;
-      background:var(--white);border:1px solid var(--line);border-radius:20px;
-      padding:20px;box-shadow:0 5px 20px rgba(20,42,75,.035);
-      min-height:196px;display:flex;flex-direction:column;transition:.2s ease;
-      position:relative;overflow:hidden;
-    }
-    .class-card:before {content:"";height:4px;background:var(--accent);position:absolute;inset:0 0 auto}
-    .class-card:hover {transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d4dfed}
-    .class-card.sarf {--accent:#65a9df;--tint:#eaf5ff}
-    .class-card.nahw {--accent:#b58bd8;--tint:#f5edfc}
-    .class-card.lugha {--accent:#e5ad65;--tint:#fff4e6}
-    .class-card.fiqh {--accent:#70bd91;--tint:#eaf8ef}
-    .class-top {display:flex;align-items:center;justify-content:space-between}
-    .class-icon {width:42px;height:42px;border-radius:13px;background:var(--tint);display:grid;place-items:center;color:var(--navy);font-size:19px;font-weight:800}
-    .class-label {font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:750}
-    .class-card h3 {font-size:23px;margin:18px 0 5px;color:var(--navy);letter-spacing:-.5px}
-    .class-card p {font-size:13px;color:var(--muted);margin:0 0 18px}
-    .join {
-      margin-top:auto;display:flex;align-items:center;justify-content:center;gap:9px;
-      text-decoration:none;background:var(--navy);color:#fff;font-size:13px;font-weight:700;
-      padding:11px 14px;border-radius:11px;transition:background .2s,transform .2s;
-    }
-    .join:hover {background:#244b7b;transform:translateY(-1px)}
-    .join span {font-size:17px;line-height:10px}
-    .schedule-panel {
-      background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;
-      box-shadow:0 5px 20px rgba(20,42,75,.035)
-    }
-    .schedule-panel img {display:block;width:100%;height:auto;border-radius:12px}
-    .schedule-caption {display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin:13px 2px 0}
-    .schedule-caption b {color:#3d5879}
-    footer {text-align:center;color:#8995a6;font-size:12px;padding:4px 18px 34px}
-    .author-credit {display:inline-block;margin-top:8px;font-size:9px;color:#aab3c0;letter-spacing:.2px}
-    .footer-actions {margin-top:12px;display:flex;justify-content:center}
-    .footer-feedback-btn {
-      appearance:none;border:1px solid #d7e1ee;background:#fff;color:var(--navy);
-      font-family:inherit;font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;
-      cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-      box-shadow:0 4px 14px rgba(16,35,68,.06);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
-    }
-    .footer-feedback-btn:hover {transform:translateY(-1px);border-color:#9fb6d4;box-shadow:0 8px 20px rgba(16,35,68,.1)}
-    .modal-overlay {
-      position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
-      background:rgba(16,35,68,.46);backdrop-filter:blur(6px);
-    }
-    .modal-overlay[hidden] {display:none}
-    .modal-card {
-      width:min(100%,500px);max-height:90vh;overflow-y:auto;background:#fff;
-      border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 64px rgba(16,35,68,.24);
-    }
-    .modal-header {
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
-      padding:16px 20px;border-bottom:1px solid var(--line);
-    }
-    .modal-header h2 {margin:0;font-size:17px;color:var(--navy)}
-    .modal-close {
-      appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);
-      width:32px;height:32px;border-radius:999px;font-size:16px;cursor:pointer;display:grid;place-items:center;
-    }
-    .modal-close:hover {background:#edf2f8;color:var(--navy)}
-    .modal-body {padding:18px 20px;display:flex;flex-direction:column;gap:12px}
-    .modal-hint {margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
-    .modal-body label {display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:650;color:var(--navy)}
-    .modal-body input[type="text"], .modal-body select, .modal-body textarea {
-      width:100%;font:inherit;font-size:13px;font-weight:450;color:var(--ink);
-      background:#f8fafd;border:1px solid #d8e2ef;border-radius:10px;padding:9px 11px;
-    }
-    .modal-body textarea {resize:vertical;min-height:92px}
-    .modal-body input:focus, .modal-body select:focus, .modal-body textarea:focus {
-      outline:none;border-color:#4a7ebb;box-shadow:0 0 0 3px rgba(74,126,187,.16);background:#fff;
-    }
-    .modal-body label.inline-check {flex-direction:row;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer}
-    .modal-body label.inline-check input {accent-color:var(--navy);margin:0}
-    .modal-footer {display:flex;justify-content:flex-end;gap:8px;padding-top:6px;flex-wrap:wrap}
-    .modal-btn {
-      appearance:none;font:inherit;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:10px;cursor:pointer;
-      transition:background .16s ease,transform .14s ease,border-color .16s ease;
-    }
-    .modal-btn.secondary {border:1px solid #d7e1ee;background:#fff;color:var(--navy)}
-    .modal-btn.secondary:hover {background:#f2f6fb}
-    .modal-btn.primary {border:1px solid var(--navy);background:var(--navy);color:#fff}
-    .modal-btn.primary:hover:not(:disabled) {background:#244b7b}
-    .modal-btn:disabled {opacity:.6;cursor:not-allowed}
-    .honeypot-field {position:absolute;left:-9999px;opacity:0;pointer-events:none;height:0;width:0}
-    .toast {
-      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:120;
-      background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;
-      font-size:12.5px;font-weight:650;box-shadow:0 12px 30px rgba(16,35,68,.28);
-    }
-    .toast[hidden] {display:none}
 
+    .theme-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 9999px;
+      background: var(--glass-secondary);
+      border: 1px solid var(--glass-secondary-border);
+      box-shadow: var(--glass-rim-highlight), 0 4px 14px rgba(15, 23, 42, 0.06);
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        transform 240ms var(--ease-spring),
+        border-color 240ms var(--ease-spring),
+        box-shadow 240ms var(--ease-spring),
+        background-color 240ms var(--ease-spring);
+    }
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-rim-highlight), 0 10px 24px rgba(15, 23, 42, 0.11);
+    }
+    .theme-toggle:active {
+      transform: scale(0.97);
+      transition-duration: 110ms;
+    }
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      transition: transform 320ms var(--ease-spring);
+    }
+    .theme-toggle:hover svg { transform: rotate(15deg) scale(1.06); }
+
+    /* =========================================================
+       Main Layout & Intro
+       ========================================================= */
+    main {
+      width: min(clamp(1080px, 78vw, 1440px), calc(100% - clamp(24px, 4vw, 64px)));
+      margin: clamp(20px, 3vw, 44px) auto clamp(36px, 5vw, 68px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .view-pane {
+      animation: viewEnter 340ms var(--ease-spring) both;
+    }
+    .view-pane[hidden] { display: none; }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.992); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .intro { margin-bottom: 26px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--eyebrow);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 152, 255, 0.22);
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: 0;
+      line-height: 1.35;
+      margin: 12px 0 8px;
+      color: var(--heading);
+      font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", serif;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* =========================================================
+       Hero Live Schedule Panel (Liquid Glass)
+       ========================================================= */
     .live-panel {
-      background:linear-gradient(125deg,#102344 0%,#1b3d68 100%);
-      color:#fff;border-radius:22px;padding:25px 27px;margin:28px 0 34px;
-      box-shadow:0 16px 38px rgba(16,35,68,.17);overflow:hidden;position:relative;
+      border-radius: 24px;
+      padding: 26px 28px;
+      margin: 26px 0 34px;
+      background-image: var(--live-tint);
     }
-    .live-panel:after {content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-80px;top:-130px;pointer-events:none}
-    .live-head {display:flex;align-items:flex-start;justify-content:space-between;gap:18px;position:relative;z-index:1}
-    .live-kicker {font-size:10px;letter-spacing:1.6px;font-weight:850;color:#b9d5f4;display:flex;align-items:center;gap:8px}
-    .live-dot {width:8px;height:8px;border-radius:50%;background:#75dfa3;box-shadow:0 0 0 4px rgba(117,223,163,.15)}
-    .live-panel h2 {color:#fff;font-size:23px;margin:9px 0 5px}
-    .live-subtitle {margin:0;color:#c5d4e7;font-size:13px}
-    .live-clock {text-align:right;white-space:nowrap}
-    #current-time {font-size:25px;font-weight:750;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
-    #current-date {display:block;color:#c5d4e7;font-size:11px;margin-top:3px}
-    .live-content-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;position:relative;z-index:1}
-    .live-slot {background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:15px;padding:16px}
-    .live-slot.current {background:#fff;color:var(--navy);border-color:#fff}
-    .slot-tag {font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:850;color:#c5d4e7}
-    .current .slot-tag {color:#3c8a65}
-    .slot-title {font-size:22px;font-weight:800;margin:8px 0 3px}
-    .slot-time {font-size:12px;color:#d4e0ef}
-    .current .slot-time {color:#63758c}
-    .slot-detail {font-size:12px;margin-top:10px;color:#d4e0ef}
-    .current .slot-detail {color:#63758c}
-    .next-list {display:grid;gap:8px;margin-top:12px}
-    .next-item {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 11px;border-radius:11px;background:rgba(255,255,255,.08);font-size:12px}
-    .next-item strong {font-size:13px}
-    .next-item span {color:#d4e0ef;text-align:right}
-    .live-empty {margin-top:20px;padding:16px;border-radius:13px;background:rgba(255,255,255,.1);color:#e1eaf5;font-size:13px}
+    .live-panel:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-rim-highlight), var(--glass-shadow-hover);
+    }
+    .live-panel::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      right: -70px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(56, 152, 255, 0.14), transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .live-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .live-kicker {
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      font-weight: 850;
+      color: var(--eyebrow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--live-dot);
+      box-shadow: 0 0 0 4px var(--live-dot-ring);
+    }
+    .live-panel h2 {
+      color: var(--heading);
+      font-size: 23px;
+      margin: 8px 0 5px;
+      letter-spacing: -.45px;
+    }
+    .live-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .live-clock {
+      text-align: right;
+      white-space: nowrap;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: var(--slot-bg);
+      border: 1px solid var(--slot-border);
+      box-shadow: var(--glass-rim-highlight);
+    }
+    #current-time {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -.6px;
+      color: var(--heading);
+      font-variant-numeric: tabular-nums;
+    }
+    #current-date {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .live-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .live-slot {
+      background: var(--slot-bg);
+      border: 1px solid var(--slot-border);
+      box-shadow: var(--glass-rim-highlight);
+      border-radius: 18px;
+      padding: 18px;
+      transition: transform 240ms var(--ease-spring), border-color 240ms var(--ease-spring), box-shadow 240ms var(--ease-spring);
+    }
+    .live-slot.current {
+      background: var(--slot-current-bg);
+      border-color: var(--slot-current-border);
+      box-shadow: var(--glass-rim-highlight), 0 10px 28px rgba(10, 132, 255, 0.12);
+    }
+    .slot-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 850;
+      color: var(--muted);
+    }
+    .current .slot-tag { color: #059669; }
+    :root[data-theme="dark"] .current .slot-tag { color: #34d399; }
+
+    .slot-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 8px 0 3px;
+      color: var(--heading);
+      letter-spacing: -.3px;
+    }
+    .slot-time {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .slot-detail {
+      font-size: 12.5px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .slot-section-label {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--heading);
+    }
+
+    .next-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .next-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--next-item-bg);
+      border: 1px solid var(--next-item-border);
+      font-size: 12.5px;
+    }
+    .next-item strong { font-size: 13px; color: var(--heading); }
+    .next-item span { color: var(--muted); text-align: right; font-weight: 600; }
+
+    .live-empty {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--slot-bg);
+      border: 1px solid var(--slot-border);
+      color: var(--heading);
+      font-size: 13.5px;
+    }
+    .live-empty-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+    .live-empty-reason {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--eyebrow);
+    }
+    .live-empty-next {
+      font-size: 12.5px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
     .countdown-pill {
-      display:inline-flex;align-items:center;gap:7px;margin-top:12px;
-      padding:7px 12px;border-radius:999px;font-size:12px;font-weight:750;
-      background:rgba(255,255,255,.12);color:#e8f2ff;font-variant-numeric:tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 750;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 152, 255, 0.22);
+      color: var(--eyebrow);
+      font-variant-numeric: tabular-nums;
     }
-    .current .countdown-pill {background:#edf4fc;color:var(--navy)}
-    .countdown-dot {width:6px;height:6px;border-radius:50%;background:#75dfa3;flex:0 0 6px}
-    .live-footnote {margin-top:14px;color:#b9cbe0;font-size:11px;position:relative;z-index:1}
+    .countdown-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--live-dot);
+      flex: 0 0 6px;
+    }
 
-    /* Live panel event themes */
-    .live-panel.event-holiday {background:linear-gradient(125deg,#7f1d1d 0%,#991b1b 100%)}
-    .live-panel.event-holiday .live-dot, .live-panel.event-holiday .countdown-dot {background:#fca5a5}
-    .live-panel.event-exam {background:linear-gradient(125deg,#78350f 0%,#b45309 100%)}
-    .live-panel.event-exam .live-dot, .live-panel.event-exam .countdown-dot {background:#fde047}
-    .live-panel.event-winter {background:linear-gradient(125deg,#1e3a5f 0%,#334155 100%)}
-    .live-panel.event-winter .live-dot, .live-panel.event-winter .countdown-dot {background:#93c5fd}
-    .live-panel.event-ramadan {background:linear-gradient(125deg,#713f12 0%,#a16207 100%)}
-    .live-panel.event-ramadan .live-dot, .live-panel.event-ramadan .countdown-dot {background:#fde68a}
-    .live-panel.event-orientation {background:linear-gradient(125deg,#4c1d95 0%,#6d28d9 100%)}
-    .live-panel.event-orientation .live-dot, .live-panel.event-orientation .countdown-dot {background:#ddd6fe}
-    .live-panel.event-complete {background:linear-gradient(125deg,#334155 0%,#475569 100%)}
+    /* Live Panel Event Themes (Dual-Mode Glass Tints) */
+    .live-panel.event-holiday {
+      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, rgba(185, 28, 28, 0.06) 100%);
+      border-color: rgba(239, 68, 68, 0.34);
+    }
+    .live-panel.event-holiday .live-dot,
+    .live-panel.event-holiday .countdown-dot { background: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2); }
+    .live-panel.event-holiday .live-kicker,
+    .live-panel.event-holiday .live-empty-reason { color: #b91c1c; }
+    :root[data-theme="dark"] .live-panel.event-holiday .live-kicker,
+    :root[data-theme="dark"] .live-panel.event-holiday .live-empty-reason { color: #fca5a5; }
 
-    /* Calendar view */
+    .live-panel.event-exam {
+      background-image: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.06) 100%);
+      border-color: rgba(245, 158, 11, 0.36);
+    }
+    .live-panel.event-exam .live-dot,
+    .live-panel.event-exam .countdown-dot { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22); }
+    .live-panel.event-exam .live-kicker,
+    .live-panel.event-exam .live-empty-reason { color: #b45309; }
+    :root[data-theme="dark"] .live-panel.event-exam .live-kicker,
+    :root[data-theme="dark"] .live-panel.event-exam .live-empty-reason { color: #fde047; }
+
+    .live-panel.event-winter {
+      background-image: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(100, 116, 139, 0.07) 100%);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+    .live-panel.event-winter .live-dot,
+    .live-panel.event-winter .countdown-dot { background: #38bdf8; box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2); }
+    .live-panel.event-winter .live-kicker,
+    .live-panel.event-winter .live-empty-reason { color: #0369a1; }
+    :root[data-theme="dark"] .live-panel.event-winter .live-kicker,
+    :root[data-theme="dark"] .live-panel.event-winter .live-empty-reason { color: #7dd3fc; }
+
+    .live-panel.event-ramadan {
+      background-image: linear-gradient(135deg, rgba(234, 179, 8, 0.15) 0%, rgba(161, 98, 7, 0.06) 100%);
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+    .live-panel.event-ramadan .live-dot,
+    .live-panel.event-ramadan .countdown-dot { background: #eab308; box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.2); }
+    .live-panel.event-ramadan .live-kicker,
+    .live-panel.event-ramadan .live-empty-reason { color: #92400e; }
+    :root[data-theme="dark"] .live-panel.event-ramadan .live-kicker,
+    :root[data-theme="dark"] .live-panel.event-ramadan .live-empty-reason { color: #fde68a; }
+
+    .live-panel.event-orientation {
+      background-image: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(109, 40, 217, 0.06) 100%);
+      border-color: rgba(139, 92, 246, 0.34);
+    }
+    .live-panel.event-orientation .live-dot,
+    .live-panel.event-orientation .countdown-dot { background: #8b5cf6; box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2); }
+    .live-panel.event-orientation .live-kicker,
+    .live-panel.event-orientation .live-empty-reason { color: #6d28d9; }
+    :root[data-theme="dark"] .live-panel.event-orientation .live-kicker,
+    :root[data-theme="dark"] .live-panel.event-orientation .live-empty-reason { color: #ddd6fe; }
+
+    .live-panel.event-complete {
+      background-image: linear-gradient(135deg, rgba(100, 116, 139, 0.14) 0%, rgba(71, 85, 105, 0.06) 100%);
+    }
+
+    /* =========================================================
+       Section Headings, Class Cards & Recordings Banner
+       ========================================================= */
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 34px 0 16px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -.45px;
+      margin: 0;
+      color: var(--heading);
+    }
+    .section-note { font-size: 13px; color: var(--muted); }
+
+    .classes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .class-card {
+      --accent-bar: #65a9df;
+      --tint: rgba(56, 152, 255, 0.14);
+      --icon-ink: #0f4c8a;
+      border-radius: 22px;
+      padding: 20px;
+      min-height: 202px;
+      display: flex;
+      flex-direction: column;
+    }
+    :root[data-theme="dark"] .class-card { --icon-ink: #dbeafe; }
+    .class-card::before {
+      content: "";
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--accent-bar), transparent 92%);
+      position: absolute;
+      inset: 0 0 auto;
+      opacity: 0.9;
+      z-index: 3;
+    }
+    .class-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-rim-highlight), var(--glass-shadow-hover);
+    }
+    .class-card.sarf  { --accent-bar: #3898ff; --tint: rgba(56, 152, 255, 0.16); }
+    .class-card.nahw  { --accent-bar: #a855f7; --tint: rgba(168, 85, 247, 0.15); }
+    .class-card.lugha { --accent-bar: #f59e0b; --tint: rgba(245, 158, 11, 0.16); }
+    .class-card.fiqh  { --accent-bar: #10b981; --tint: rgba(16, 185, 129, 0.16); }
+
+    .class-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .class-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--tint);
+      border: 1px solid var(--glass-secondary-border);
+      box-shadow: var(--glass-rim-highlight);
+      display: grid;
+      place-items: center;
+      color: var(--icon-ink);
+      font-size: 20px;
+      font-weight: 800;
+      font-family: "Noto Naskh Arabic", "Amiri", serif;
+    }
+    .class-label {
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 750;
+    }
+    .class-card h3 {
+      font-size: 23px;
+      margin: 18px 0 5px;
+      color: var(--heading);
+      letter-spacing: -.5px;
+    }
+    .class-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .join {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      background: var(--btn-primary-bg);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 9999px;
+      box-shadow: var(--btn-primary-shadow);
+      transition:
+        transform 220ms var(--ease-spring),
+        background 220ms var(--ease-spring),
+        box-shadow 220ms var(--ease-spring);
+    }
+    .join:hover {
+      background: var(--btn-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(10, 132, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+    .join:active {
+      transform: scale(0.97);
+      transition-duration: 110ms;
+    }
+    .join span { font-size: 16px; line-height: 10px; }
+
+    .recordings-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      margin: 22px 0 30px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: var(--heading);
+    }
+    .recordings-banner:hover {
+      transform: translateY(-3px);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-rim-highlight), var(--glass-shadow-hover);
+    }
+    .recordings-banner:active {
+      transform: scale(0.985);
+      transition-duration: 110ms;
+    }
+    .recordings-icon {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 152, 255, 0.24);
+      color: var(--eyebrow);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .recordings-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .recordings-copy strong { font-size: 14.5px; font-weight: 800; color: var(--heading); }
+    .recordings-copy small { font-size: 12.5px; color: var(--muted); }
+    .recordings-open {
+      margin-left: auto;
+      white-space: nowrap;
+      color: var(--eyebrow);
+      font-size: 12.5px;
+      font-weight: 750;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+    }
+
+    /* Schedule Panel */
+    .schedule-panel {
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .schedule-panel:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-rim-highlight), var(--glass-shadow-hover);
+    }
+    .schedule-panel img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+    .schedule-caption {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin: 14px 4px 0;
+    }
+    .schedule-caption b { color: var(--heading); }
+
+    /* =========================================================
+       Calendar View (Dual-Theme Glass)
+       ========================================================= */
     .cal-header-card {
-      background:linear-gradient(125deg,#102344 0%,#1b3d68 100%);
-      color:#fff;border-radius:16px;padding:14px 20px;margin-bottom:12px;
-      display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-      box-shadow:0 10px 26px rgba(16,35,68,.12);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background-image: var(--live-tint);
     }
-    .cal-header-card h1 {color:#fff;font-size:clamp(17px,2.4vw,21px);margin:0 0 2px;font-family:inherit;font-weight:800}
-    .cal-header-card p {margin:0;color:#c5d4e7;font-size:12px}
-    .cal-tz-badge {background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+    .cal-header-card h1 {
+      color: var(--heading);
+      font-size: clamp(18px, 2.4vw, 23px);
+      margin: 0 0 4px;
+      font-family: inherit;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .cal-header-card p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .cal-tz-badge {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 152, 255, 0.25);
+      color: var(--eyebrow);
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
 
     .cal-key-bar {
-      background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;
-      margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
-      box-shadow:0 3px 10px rgba(20,42,75,.03);font-size:11px;font-weight:650;
+      border-radius: 16px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--ink);
     }
-    .cal-key-bar strong {font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy);margin-right:2px}
-    .cal-key-item {display:flex;align-items:center;gap:6px}
-    .cal-swatch {width:14px;height:11px;border-radius:3px;flex:0 0 14px;border:1px solid rgba(0,0,0,.1)}
+    .cal-key-bar strong {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--heading);
+      margin-right: 2px;
+    }
+    .cal-key-item { display: flex; align-items: center; gap: 6px; }
+    .cal-swatch {
+      width: 14px;
+      height: 11px;
+      border-radius: 4px;
+      flex: 0 0 14px;
+      border: 1px solid var(--glass-outer-line);
+    }
 
-    .calendar-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    /* Lightweight glass-tinted cards without heavy stacked blur for 60fps scroll */
     .cal-month {
-      background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;
-      box-shadow:0 3px 10px rgba(20,42,75,.035);
+      background: var(--cal-card-bg);
+      border: 1px solid var(--cal-card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--glass-rim-highlight), 0 6px 18px rgba(15, 23, 42, 0.05);
+      transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-spring);
+    }
+    .cal-month:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glass-rim-highlight), 0 12px 28px rgba(15, 23, 42, 0.11);
     }
     .cal-month-title {
-      background:var(--navy);color:#fff;text-align:center;font-size:11px;font-weight:800;
-      padding:5px 6px;letter-spacing:.15px;
+      background: var(--cal-month-head);
+      color: #fff;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 6px;
+      letter-spacing: .15px;
     }
-    .cal-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 10px;
+    }
     .cal-table th {
-      background:#6b21a8;color:#fff;font-size:8.5px;font-weight:700;padding:3px 1px;
-      text-align:center;border:1px solid rgba(255,255,255,.15);
+      background: var(--cal-month-th);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 3px 1px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .cal-table td {
-      text-align:center;padding:3px 1px;border:1px solid #eef2f7;font-weight:600;
-      color:var(--ink);font-variant-numeric:tabular-nums;position:relative;line-height:1.25;
+      text-align: center;
+      padding: 3px 1px;
+      border: 1px solid var(--cal-cell-border);
+      font-weight: 650;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      line-height: 1.25;
     }
-    .cal-table td.empty {background:#fafbfd}
-    .cal-table td.ev-class {background:#1d6fa5;color:#fff;font-weight:700}
-    .cal-table td.ev-orientation {background:#6d28d9;color:#fff;font-weight:700}
-    .cal-table td.ev-holiday {background:#dc2626;color:#fff;font-weight:700}
-    .cal-table td.ev-winter {background:#cbd5e1;color:#1e293b;font-weight:700}
-    .cal-table td.ev-ramadan {background:#9ca3af;color:#fff;font-weight:700}
-    .cal-table td.ev-exam {background:#eab308;color:#1e293b;font-weight:800}
-    .cal-table td.ev-complete {background:#e2e8f0;color:#94a3b8}
-    .cal-table td.is-today {outline:2.5px solid #10b981;outline-offset:-2.5px;z-index:1}
+    .cal-table td.empty { background: var(--cal-cell-empty); }
+    .cal-table td.ev-class { background: #1d6fa5; color: #fff; font-weight: 700; }
+    .cal-table td.ev-orientation { background: #6d28d9; color: #fff; font-weight: 700; }
+    .cal-table td.ev-holiday { background: #dc2626; color: #fff; font-weight: 700; }
+    .cal-table td.ev-winter { background: #cbd5e1; color: #1e293b; font-weight: 700; }
+    .cal-table td.ev-ramadan { background: #9ca3af; color: #0f172a; font-weight: 750; }
+    .cal-table td.ev-exam { background: #eab308; color: #1e293b; font-weight: 800; }
+    .cal-table td.ev-complete { background: rgba(148, 163, 184, 0.28); color: var(--subtle); }
+    .cal-table td.is-today { outline: 2.5px solid #10b981; outline-offset: -2.5px; z-index: 1; }
+
+    :root[data-theme="dark"] .cal-table td.ev-winter { background: #475569; color: #f1f5f9; }
+    :root[data-theme="dark"] .cal-table td.ev-ramadan { background: #64748b; color: #f8fafc; }
 
     .cal-card {
-      background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;
-      box-shadow:0 4px 16px rgba(20,42,75,.04);
+      border-radius: 20px;
+      padding: 18px 22px;
     }
-    .cal-card h3 {margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--navy)}
-    .cal-events-table {width:100%;border-collapse:collapse;font-size:11.5px}
-    .cal-events-table td {padding:5px 8px;border-bottom:1px solid #eef2f7;vertical-align:top}
-    .cal-events-table tr:last-child td {border-bottom:0}
-    .cal-events-table td:first-child {font-weight:750;color:var(--navy);white-space:nowrap;width:155px}
-    .cal-note {margin-top:10px;font-size:11px;color:var(--muted);line-height:1.45}
+    .cal-card h3 {
+      margin: 0 0 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      color: var(--heading);
+    }
+    .cal-events-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .cal-events-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+      color: var(--ink);
+    }
+    .cal-events-table tr:last-child td { border-bottom: 0; }
+    .cal-events-table td:first-child {
+      font-weight: 750;
+      color: var(--eyebrow);
+      white-space: nowrap;
+      width: 160px;
+    }
+    .cal-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
 
-    @media(max-width:1020px){.calendar-grid{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:640px){.calendar-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:420px){.calendar-grid{grid-template-columns:1fr}}
-    @media(max-width:850px){
-      .classes{grid-template-columns:repeat(2,1fr)}
-      .topbar{flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-      .topbar-right{width:100%;justify-content:space-between}
+    /* =========================================================
+       Footer & Feedback Pill
+       ========================================================= */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 18px 38px;
+      position: relative;
+      z-index: 2;
     }
-    @media(max-width:600px){
-      .live-panel{padding:20px;border-radius:18px}
-      .live-head{flex-direction:column}
-      .live-clock{text-align:left}
-      .live-content-grid{grid-template-columns:1fr}
-      #current-time{font-size:23px}
+    .author-credit {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 10px;
+      color: var(--subtle);
+      letter-spacing: .2px;
     }
-    @media(max-width:520px){
-      .topbar{height:auto;min-height:66px;gap:10px}.brand{font-size:14px}.brand-title{font-size:17px}
-      .year-pill{font-size:11px;padding:8px 10px}
-      .tz-btn{font-size:11px;padding:6px 11px}
-      main{margin-top:30px}.classes{grid-template-columns:1fr}.class-card{min-height:178px}
-      .section-heading{align-items:start;flex-direction:column;gap:6px}
-      .recordings-banner{padding:13px;gap:10px}.recordings-copy small{font-size:11px}.recordings-open{font-size:0}.recordings-open b{font-size:17px}
-      .schedule-panel{padding:10px;border-radius:16px}
+    .footer-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+    }
+    .footer-feedback-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-secondary);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--glass-rim-highlight), 0 6px 18px rgba(15, 23, 42, 0.08);
+      transition:
+        transform 240ms var(--ease-spring),
+        border-color 240ms var(--ease-spring),
+        box-shadow 240ms var(--ease-spring);
+    }
+    .footer-feedback-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-rim-highlight), 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .footer-feedback-btn:active {
+      transform: scale(0.97);
+      transition-duration: 110ms;
+    }
+
+    /* =========================================================
+       Modal Overlay & Fluid Emergence
+       ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: var(--backdrop-scrim);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 260ms var(--ease-spring),
+        backdrop-filter 260ms var(--ease-spring),
+        visibility 260ms;
+    }
+    .modal-overlay[hidden] { display: none; }
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal-card {
+      width: min(100%, 500px);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      transform: scale(0.95) translate3d(0, 10px, 0);
+      opacity: 0;
+      transition:
+        transform 300ms var(--ease-spring),
+        opacity 240ms var(--ease-spring);
+    }
+    .modal-overlay.is-open .modal-card {
+      transform: scale(1) translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .modal-header h2 { margin: 0; font-size: 17px; color: var(--heading); }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--glass-secondary-border);
+      background: var(--glass-secondary);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 200ms var(--ease-spring), background-color 200ms ease, color 200ms ease;
+    }
+    .modal-close:hover {
+      background: var(--accent-soft);
+      color: var(--heading);
+      transform: scale(1.04);
+    }
+    .modal-close:active { transform: scale(0.95); }
+
+    .modal-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .modal-body label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--heading);
+    }
+    .modal-body input[type="text"],
+    .modal-body select,
+    .modal-body textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 450;
+      color: var(--ink);
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    .modal-body textarea { resize: vertical; min-height: 92px; }
+    .modal-body input:focus,
+    .modal-body select:focus,
+    .modal-body textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--input-bg-focus);
+    }
+    .modal-body label.inline-check {
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .modal-body label.inline-check input { accent-color: var(--accent); margin: 0; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+      flex-wrap: wrap;
+    }
+    .modal-btn {
+      appearance: none;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition:
+        background 200ms var(--ease-spring),
+        transform 180ms var(--ease-spring),
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+    }
+    .modal-btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 110ms; }
+    .modal-btn.secondary {
+      border: 1px solid var(--input-border);
+      background: var(--glass-secondary);
+      color: var(--heading);
+    }
+    .modal-btn.secondary:hover {
+      background: var(--glass-primary-hover);
+      transform: translateY(-1px);
+    }
+    .modal-btn.primary {
+      border: 0;
+      background: var(--btn-primary-bg);
+      color: var(--accent-ink);
+      box-shadow: var(--btn-primary-shadow);
+    }
+    .modal-btn.primary:hover:not(:disabled) {
+      background: var(--btn-primary-hover);
+      transform: translateY(-1px);
+    }
+    .modal-btn:disabled { opacity: .6; cursor: not-allowed; }
+    .honeypot-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      width: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate3d(-50%, 10px, 0) scale(0.96);
+      opacity: 0;
+      z-index: 120;
+      background: var(--toast-bg);
+      color: var(--toast-ink);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 650;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      transition: transform 240ms var(--ease-spring), opacity 200ms ease;
+    }
+    .toast[hidden] { display: none; }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    /* =========================================================
+       Responsive Breakpoints (Very Large Desktop -> Small Phone)
+       ========================================================= */
+    @media (min-width: 1600px) {
+      .topbar { padding: 12px clamp(32px, 5vw, 88px); min-height: 76px; }
+      .classes { gap: 22px; }
+      .class-card { padding: 24px; min-height: 220px; border-radius: 24px; }
+      .live-panel { padding: 30px 34px; border-radius: 26px; }
+      .live-content-grid { gap: 18px; }
+      .schedule-panel { padding: 24px; border-radius: 26px; }
+      .calendar-grid { gap: 14px; }
+    }
+    @media (max-width: 1080px) {
+      .calendar-grid { grid-template-columns: repeat(3, 1fr); }
+      .topbar { flex-wrap: wrap; padding: 10px 18px; gap: 10px; }
+      .topbar-right { width: 100%; justify-content: space-between; }
+    }
+    @media (max-width: 880px) {
+      .classes { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { position: relative; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px; font-size: 15px; }
+      .brand-title { font-size: 17px; }
+      .brand small { font-size: 9px; margin-top: 2px; }
+      .topbar-right { gap: 6px; justify-content: flex-start; }
+      .tz-switcher { padding: 3px; }
+      .tz-slider { top: 3px; left: 3px; height: calc(100% - 6px); }
+      .tz-btn { font-size: 11px; padding: 5px 10px; }
+      .theme-toggle { font-size: 11px; padding: 6px 10px; gap: 5px; }
+      .year-pill { font-size: 10.5px; padding: 6px 10px; }
+
+      main { width: calc(100% - 24px); margin: 14px auto 34px; }
+      .intro { margin-bottom: 14px; }
+      .eyebrow { font-size: 10px; padding: 4px 10px; letter-spacing: 1.2px; }
+      h1 { font-size: clamp(22px, 6.4vw, 30px); margin: 8px 0 4px; line-height: 1.3; }
+      .subtitle { font-size: 13px; line-height: 1.45; }
+
+      .live-panel { padding: 15px; margin: 14px 0 18px; border-radius: 18px; }
+      .live-head { flex-direction: row; align-items: center; gap: 10px; }
+      .live-panel h2 { font-size: 18px; margin: 5px 0 3px; }
+      .live-subtitle { font-size: 12px; }
+      .live-clock { padding: 7px 10px; border-radius: 12px; flex-shrink: 0; }
+      #current-time { font-size: 16px; }
+      #current-date { font-size: 9.5px; margin-top: 2px; }
+      .live-content-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+      .live-slot { padding: 13px; border-radius: 14px; }
+      .slot-title { font-size: 18px; margin: 5px 0 2px; }
+      .slot-detail { margin-top: 6px; font-size: 12px; }
+      .countdown-pill { margin-top: 8px; padding: 5px 10px; font-size: 11px; }
+      .next-list { gap: 6px; margin-top: 8px; }
+      .next-item { padding: 8px 10px; font-size: 11.5px; border-radius: 10px; }
+      .next-item strong { font-size: 12px; }
+      .live-empty { margin-top: 12px; padding: 13px; border-radius: 13px; }
+      .live-empty-title { font-size: 17px; }
+
+      .section-heading { margin: 18px 0 10px; align-items: baseline; flex-direction: row; gap: 8px; }
+      h2 { font-size: 17px; }
+      .section-note { font-size: 11.5px; }
+
+      /* 2-column compact class grid on mobile to minimize scrolling */
+      .classes { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .class-card { padding: 13px; min-height: 0; border-radius: 16px; }
+      .class-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 16px; }
+      .class-label { font-size: 9px; letter-spacing: .6px; }
+      .class-card h3 { font-size: 17px; margin: 10px 0 2px; }
+      .class-card p { font-size: 11.5px; margin: 0 0 11px; }
+      .join { padding: 8px 10px; font-size: 11.5px; gap: 5px; }
+      .join span { font-size: 14px; }
+
+      .recordings-banner { padding: 12px 14px; margin: 14px 0 18px; gap: 10px; border-radius: 16px; }
+      .recordings-icon { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px; font-size: 14px; }
+      .recordings-copy strong { font-size: 13px; }
+      .recordings-copy small { font-size: 11px; }
+      .recordings-open { font-size: 0; padding: 7px 10px; }
+      .recordings-open b { font-size: 15px; }
+
+      .schedule-panel { padding: 10px; border-radius: 16px; }
+      .schedule-panel img { border-radius: 10px; }
+      .schedule-caption { margin: 9px 2px 0; font-size: 11.5px; }
+
+      .cal-header-card { padding: 13px 15px; border-radius: 16px; margin-bottom: 10px; }
+      .cal-key-bar { padding: 8px 11px; gap: 6px 12px; font-size: 10.5px; border-radius: 13px; margin-bottom: 12px; }
+      .calendar-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+      .cal-month { border-radius: 12px; }
+      .cal-month-title { font-size: 10px; padding: 4px; }
+      .cal-table { font-size: 9px; }
+      .cal-table th { font-size: 7.5px; padding: 2px 1px; }
+      .cal-table td { padding: 2.5px 1px; }
+      .cal-card { padding: 13px 14px; border-radius: 16px; }
+      .cal-events-table { font-size: 11px; }
+      .cal-events-table td:first-child { width: 122px; }
+
+      footer { padding: 4px 14px 24px; }
+    }
+    @media (max-width: 480px) {
+      #theme-label { display: none; }
+      .theme-toggle { padding: 6px 8px; }
+      .year-pill { display: none; }
+      .tz-btn { padding: 5px 9px; font-size: 10.8px; }
+      .live-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .live-clock { text-align: left; }
+    }
+    @media (max-width: 340px) {
+      .classes { grid-template-columns: 1fr; }
+      .calendar-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================
+       Accessibility & Motion Guardrails
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .bg-orb { animation: none !important; }
+      .cursor-hue { display: none !important; }
+      .glass-reactive::after { display: none !important; }
+      .view-pane { animation: none !important; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .glass-surface:hover,
+      .recordings-banner:hover,
+      .theme-toggle:hover,
+      .footer-feedback-btn:hover,
+      .join:hover,
+      .cal-month:hover,
+      .modal-btn:hover,
+      .tz-btn:active,
+      .join:active,
+      .theme-toggle:active,
+      .footer-feedback-btn:active,
+      .recordings-banner:active,
+      .modal-btn:active {
+        transform: none !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      :root,
+      :root[data-theme="light"] {
+        --glass-primary: rgba(255, 255, 255, 0.96);
+        --glass-primary-hover: rgba(255, 255, 255, 0.99);
+        --glass-secondary: rgba(255, 255, 255, 0.94);
+        --glass-topbar: rgba(255, 255, 255, 0.97);
+        --glass-control: rgba(232, 238, 248, 0.95);
+        --slot-bg: rgba(244, 247, 252, 0.96);
+        --slot-current-bg: #ffffff;
+        --cal-card-bg: #ffffff;
+      }
+      :root[data-theme="dark"] {
+        --glass-primary: rgba(24, 28, 38, 0.95);
+        --glass-primary-hover: rgba(30, 35, 48, 0.98);
+        --glass-secondary: rgba(24, 28, 38, 0.93);
+        --glass-topbar: rgba(14, 17, 25, 0.96);
+        --glass-control: rgba(16, 20, 30, 0.95);
+        --slot-bg: rgba(32, 38, 52, 0.95);
+        --slot-current-bg: rgba(30, 58, 108, 0.92);
+        --cal-card-bg: rgba(24, 28, 38, 0.96);
+      }
+      .topbar,
+      .glass-surface,
+      .glass-secondary,
+      .tz-switcher,
+      .footer-feedback-btn,
+      .toast {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="cursor-hue" id="cursor-hue"></div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">✦</div>
@@ -325,91 +1680,95 @@
         <button type="button" class="tz-btn" role="tab" data-tz="uae" aria-selected="false">UAE</button>
         <button type="button" class="tz-btn" role="tab" data-tz="india" aria-selected="false">India</button>
       </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Switch Light / Dark mode (L)">
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Dark</span>
+      </button>
       <div class="year-pill">2026 · 1st Year</div>
     </div>
   </header>
 
   <main>
-    <div id="classes-view">
-    <section class="intro">
-      <div class="eyebrow">Your classroom hub</div>
-      <h1>اللَّهُمَّ اجْعَلْنِي مِفْتَاحًا لِلْخَيْرِ</h1>
-      <p class="subtitle">Open a class below to join its live classroom, or check the weekly schedule.</p>
-    </section>
+    <div id="classes-view" class="view-pane">
+      <section class="intro">
+        <div class="eyebrow">Your classroom hub</div>
+        <h1>اللَّهُمَّ اجْعَلْنِي مِفْتَاحًا لِلْخَيْرِ</h1>
+        <p class="subtitle">Open a class below to join its live classroom, or check the weekly schedule.</p>
+      </section>
 
-    <section class="live-panel" aria-labelledby="live-title">
-      <div class="live-head">
-        <div>
-          <div class="live-kicker"><span class="live-dot"></span> LIVE SCHEDULE</div>
-          <h2 id="live-title">Your class right now</h2>
-          <p class="live-subtitle" id="live-subtitle">Automatically matched to the current New York time.</p>
+      <section class="live-panel glass-surface glass-reactive" aria-labelledby="live-title">
+        <div class="live-head">
+          <div>
+            <div class="live-kicker"><span class="live-dot"></span> LIVE SCHEDULE</div>
+            <h2 id="live-title">Your class right now</h2>
+            <p class="live-subtitle" id="live-subtitle">Automatically matched to the current New York time.</p>
+          </div>
+          <div class="live-clock">
+            <div id="current-time">--:--:--</div>
+            <small id="current-date">Loading local date…</small>
+          </div>
         </div>
-        <div class="live-clock">
-          <div id="current-time">--:--:--</div>
-          <small id="current-date">Loading local date…</small>
+        <div id="live-content" aria-live="polite">
+          <div class="live-empty">Checking the current schedule…</div>
         </div>
-      </div>
-      <div id="live-content" aria-live="polite">
-        <div class="live-empty">Checking the current schedule…</div>
-      </div>
-    </section>
+      </section>
 
-    <section aria-labelledby="classes-title">
-      <div class="section-heading">
-        <h2 id="classes-title">Your classes</h2>
-        <div class="section-note">Select a subject to join the classroom ↗</div>
-      </div>
-      <div class="classes">
-        <article class="class-card sarf">
-          <div class="class-top"><div class="class-icon">ص</div><div class="class-label">Arabic studies</div></div>
-          <h3>Sarf</h3><p>Arabic morphology</p>
-          <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59488&amp;bn=1890" target="_blank" rel="noopener noreferrer">Join Sarf class <span>↗</span></a>
-        </article>
-        <article class="class-card nahw">
-          <div class="class-top"><div class="class-icon">ن</div><div class="class-label">Arabic studies</div></div>
-          <h3>Nahw</h3><p>Arabic grammar</p>
-          <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59493&amp;bn=1892" target="_blank" rel="noopener noreferrer">Join Nahw class <span>↗</span></a>
-        </article>
-        <article class="class-card lugha">
-          <div class="class-top"><div class="class-icon">ل</div><div class="class-label">Arabic studies</div></div>
-          <h3>Lugha</h3><p>Arabic language</p>
-          <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59500&amp;bn=1894" target="_blank" rel="noopener noreferrer">Join Lugha class <span>↗</span></a>
-        </article>
-        <article class="class-card fiqh">
-          <div class="class-top"><div class="class-icon">ف</div><div class="class-label">Islamic studies</div></div>
-          <h3>Fiqh</h3><p>Islamic jurisprudence</p>
-          <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59497&amp;bn=1893" target="_blank" rel="noopener noreferrer">Join Fiqh class <span>↗</span></a>
-        </article>
-      </div>
+      <section aria-labelledby="classes-title">
+        <div class="section-heading">
+          <h2 id="classes-title">Your classes</h2>
+          <div class="section-note">Select a subject to join the classroom ↗</div>
+        </div>
+        <div class="classes">
+          <article class="class-card sarf glass-surface glass-reactive">
+            <div class="class-top"><div class="class-icon">ص</div><div class="class-label">Arabic studies</div></div>
+            <h3>Sarf</h3><p>Arabic morphology</p>
+            <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59488&amp;bn=1890" target="_blank" rel="noopener noreferrer">Join Sarf class <span>↗</span></a>
+          </article>
+          <article class="class-card nahw glass-surface glass-reactive">
+            <div class="class-top"><div class="class-icon">ن</div><div class="class-label">Arabic studies</div></div>
+            <h3>Nahw</h3><p>Arabic grammar</p>
+            <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59493&amp;bn=1892" target="_blank" rel="noopener noreferrer">Join Nahw class <span>↗</span></a>
+          </article>
+          <article class="class-card lugha glass-surface glass-reactive">
+            <div class="class-top"><div class="class-icon">ل</div><div class="class-label">Arabic studies</div></div>
+            <h3>Lugha</h3><p>Arabic language</p>
+            <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59500&amp;bn=1894" target="_blank" rel="noopener noreferrer">Join Lugha class <span>↗</span></a>
+          </article>
+          <article class="class-card fiqh glass-surface glass-reactive">
+            <div class="class-top"><div class="class-icon">ف</div><div class="class-label">Islamic studies</div></div>
+            <h3>Fiqh</h3><p>Islamic jurisprudence</p>
+            <a class="join" href="https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&amp;id=59497&amp;bn=1893" target="_blank" rel="noopener noreferrer">Join Fiqh class <span>↗</span></a>
+          </article>
+        </div>
 
-    <a class="recordings-banner" href="https://mahad-course-player.pages.dev/" target="_blank" rel="noopener noreferrer">
-      <span class="recordings-icon" aria-hidden="true">▶</span>
-      <span class="recordings-copy"><strong>Class recordings</strong><small>Watch previous lessons in the Mahad Course Player</small></span>
-      <span class="recordings-open">Open recordings <b aria-hidden="true">↗</b></span>
-    </a>
-    </section>
+        <a class="recordings-banner glass-surface glass-reactive" href="https://mahad-course-player.pages.dev/" target="_blank" rel="noopener noreferrer">
+          <span class="recordings-icon" aria-hidden="true">▶</span>
+          <span class="recordings-copy"><strong>Class recordings</strong><small>Watch previous lessons in the Mahad Course Player</small></span>
+          <span class="recordings-open">Open recordings <b aria-hidden="true">↗</b></span>
+        </a>
+      </section>
 
-    <section aria-labelledby="schedule-title">
-      <div class="section-heading">
-        <h2 id="schedule-title">Weekly class schedule</h2>
-        <div class="section-note" id="schedule-note">New York time · EST / EDT</div>
-      </div>
-      <div class="schedule-panel">
-        <img id="schedule-image" src="assets/class-schedule-ny.webp" alt="Traditional Islamic Learning Program 2026 first-year weekly schedule in New York Eastern time">
-        <div class="schedule-caption"><b>Schedule reference</b><span>Use the class links above to enter each online classroom.</span></div>
-      </div>
-    </section>
+      <section aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <h2 id="schedule-title">Weekly class schedule</h2>
+          <div class="section-note" id="schedule-note">New York time · EST / EDT</div>
+        </div>
+        <div class="schedule-panel glass-surface glass-reactive">
+          <img id="schedule-image" src="assets/class-schedule-ny.webp" alt="Traditional Islamic Learning Program 2026 first-year weekly schedule in New York Eastern time">
+          <div class="schedule-caption"><b>Schedule reference</b><span>Use the class links above to enter each online classroom.</span></div>
+        </div>
+      </section>
     </div>
 
-    <div id="calendar-view" hidden>
-      <div class="cal-header-card">
+    <div id="calendar-view" class="view-pane" hidden>
+      <div class="cal-header-card glass-surface glass-reactive">
         <div>
           <h1>eMahad Foundation Course — Year 1 Calendar</h1>
           <p id="cal-subtitle">Aug 2026 – Jan 2028 · Adjusted for New York time</p>
         </div>
         <div class="cal-tz-badge" id="cal-tz-badge">New York (EST / EDT)</div>
       </div>
-      <div class="cal-key-bar" aria-label="Calendar key">
+      <div class="cal-key-bar glass-secondary" aria-label="Calendar key">
         <strong>Key:</strong>
         <div class="cal-key-item"><span class="cal-swatch" style="background:#1d6fa5"></span><span>Class day</span></div>
         <div class="cal-key-item"><span class="cal-swatch" style="background:#6d28d9"></span><span>Orientation</span></div>
@@ -421,7 +1780,7 @@
         <div class="cal-key-item"><span class="cal-swatch" style="background:#e2e8f0"></span><span>Year 1 complete</span></div>
       </div>
       <div class="calendar-grid" id="calendar-grid"></div>
-      <div class="cal-card">
+      <div class="cal-card glass-surface glass-reactive">
         <h3>Holidays, Breaks &amp; Exams</h3>
         <table class="cal-events-table" id="cal-events-table"></table>
         <p class="cal-note" id="cal-class-times"></p>
@@ -429,6 +1788,7 @@
       </div>
     </div>
   </main>
+
   <footer>
     Traditional Islamic Learning Program · 2026<br>
     <span class="author-credit">Author: Abdurrahmaan Shaikh</span>
@@ -438,7 +1798,7 @@
   </footer>
 
   <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" hidden>
-    <div class="modal-card">
+    <div class="modal-card glass-surface">
       <div class="modal-header">
         <h2 id="feedbackTitle">💬 Feedback, Bugs &amp; Ideas</h2>
         <button type="button" class="modal-close" id="closeFeedbackBtn" aria-label="Close">✕</button>
@@ -497,17 +1857,14 @@
         scheduleImage: "assets/class-schedule-ny.webp",
         scheduleAlt: "Traditional Islamic Learning Program 2026 first-year weekly schedule in New York Eastern time",
         schedule: [
-          // Thursday daytime
           {days:[4], start:"11:00", end:"11:45", subject:"Sarf", session:"Thursday classes"},
           {days:[4], start:"11:45", end:"12:30", subject:"Lugha", session:"Thursday classes"},
           {days:[4], start:"12:30", end:"13:15", subject:"Nahw", session:"Thursday classes"},
           {days:[4], start:"13:15", end:"14:00", subject:"Nahw", session:"Thursday classes"},
-          // Friday evening (final class ends Saturday 12:30 AM)
           {days:[5], start:"21:30", end:"22:15", subject:"Fiqh", session:"Friday evening classes"},
           {days:[5], start:"22:15", end:"23:00", subject:"Fiqh", session:"Friday evening classes"},
           {days:[5], start:"23:00", end:"23:45", subject:"Lugha", session:"Friday evening classes"},
           {days:[5], start:"23:45", end:"24:30", subject:"Sarf", session:"Friday evening classes"},
-          // Saturday evening (final class ends Sunday 12:30 AM)
           {days:[6], start:"21:30", end:"22:15", subject:"Nahw", session:"Saturday evening classes"},
           {days:[6], start:"22:15", end:"23:00", subject:"Nahw", session:"Saturday evening classes"},
           {days:[6], start:"23:00", end:"23:45", subject:"Sarf", session:"Saturday evening classes"},
@@ -522,17 +1879,14 @@
         scheduleImage: "assets/class-schedule-uae.webp",
         scheduleAlt: "Traditional Islamic Learning Program 2026 first-year weekly schedule in UAE local time (GST)",
         schedule: [
-          // Thursday evening
           {days:[4], start:"20:00", end:"20:45", subject:"Sarf", session:"Thursday classes"},
           {days:[4], start:"20:45", end:"21:30", subject:"Lugha", session:"Thursday classes"},
           {days:[4], start:"21:30", end:"22:15", subject:"Nahw", session:"Thursday classes"},
           {days:[4], start:"22:15", end:"23:00", subject:"Nahw", session:"Thursday classes"},
-          // Saturday morning
           {days:[6], start:"06:30", end:"07:15", subject:"Fiqh", session:"Saturday classes"},
           {days:[6], start:"07:15", end:"08:00", subject:"Fiqh", session:"Saturday classes"},
           {days:[6], start:"08:00", end:"08:45", subject:"Lugha", session:"Saturday classes"},
           {days:[6], start:"08:45", end:"09:30", subject:"Sarf", session:"Saturday classes"},
-          // Sunday morning
           {days:[0], start:"06:30", end:"07:15", subject:"Nahw", session:"Sunday classes"},
           {days:[0], start:"07:15", end:"08:00", subject:"Nahw", session:"Sunday classes"},
           {days:[0], start:"08:00", end:"08:45", subject:"Sarf", session:"Sunday classes"},
@@ -547,17 +1901,14 @@
         scheduleImage: "assets/class-schedule-india.webp",
         scheduleAlt: "Traditional Islamic Learning Program 2026 first-year weekly schedule in India Standard Time",
         schedule: [
-          // Thursday evening (final class ends Friday 12:30 AM)
           {days:[4], start:"21:30", end:"22:15", subject:"Sarf", session:"Thursday classes"},
           {days:[4], start:"22:15", end:"23:00", subject:"Lugha", session:"Thursday classes"},
           {days:[4], start:"23:00", end:"23:45", subject:"Nahw", session:"Thursday classes"},
           {days:[4], start:"23:45", end:"24:30", subject:"Nahw", session:"Thursday classes"},
-          // Saturday morning
           {days:[6], start:"08:00", end:"08:45", subject:"Fiqh", session:"Saturday classes"},
           {days:[6], start:"08:45", end:"09:30", subject:"Fiqh", session:"Saturday classes"},
           {days:[6], start:"09:30", end:"10:15", subject:"Lugha", session:"Saturday classes"},
           {days:[6], start:"10:15", end:"11:00", subject:"Sarf", session:"Saturday classes"},
-          // Sunday morning
           {days:[0], start:"08:00", end:"08:45", subject:"Nahw", session:"Sunday classes"},
           {days:[0], start:"08:45", end:"09:30", subject:"Nahw", session:"Sunday classes"},
           {days:[0], start:"09:30", end:"10:15", subject:"Sarf", session:"Sunday classes"},
@@ -569,7 +1920,113 @@
     const weekdayNumber = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
     const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
     const STORAGE_KEY = "mahad_portal_tz";
+    const THEME_KEY = "mahad_portal_theme";
 
+    /* =========================================================
+       Dual-Theme Switcher & Seamless Crossfade
+       ========================================================= */
+    const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+    const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    let themeCrossfadeTimer = null;
+
+    function getCurrentTheme() {
+      return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    }
+
+    function applyTheme(theme, persist = true, animate = false) {
+      const next = theme === "dark" ? "dark" : "light";
+      if (animate) {
+        document.documentElement.classList.add("theme-transitioning");
+        clearTimeout(themeCrossfadeTimer);
+        themeCrossfadeTimer = setTimeout(() => {
+          document.documentElement.classList.remove("theme-transitioning");
+        }, 320);
+      }
+      document.documentElement.setAttribute("data-theme", next);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", next === "dark" ? "#0B0D12" : "#F5F7FA");
+
+      const iconEl = document.getElementById("theme-icon");
+      const labelEl = document.getElementById("theme-label");
+      const btnEl = document.getElementById("theme-toggle");
+      if (iconEl) iconEl.innerHTML = next === "dark" ? SUN_SVG : MOON_SVG;
+      if (labelEl) labelEl.textContent = next === "dark" ? "Light" : "Dark";
+      if (btnEl) btnEl.setAttribute("aria-pressed", String(next === "dark"));
+
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      }
+      requestAnimationFrame(positionSlider);
+    }
+
+    function toggleTheme() {
+      const next = getCurrentTheme() === "dark" ? "light" : "dark";
+      applyTheme(next, true, true);
+    }
+
+    document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
+    applyTheme(getCurrentTheme(), false, false);
+
+    /* =========================================================
+       Pointer-Tracking Specular Light Response
+       ========================================================= */
+    const reducedMotionQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    function initSpecularTracking() {
+      if (reducedMotionQuery && reducedMotionQuery.matches) return;
+
+      const cursorHue = document.getElementById("cursor-hue");
+      if (cursorHue) {
+        let globalRaf = 0;
+        let gx = -999;
+        let gy = -999;
+        window.addEventListener("pointermove", e => {
+          if (e.pointerType === "touch") return;
+          gx = e.clientX;
+          gy = e.clientY;
+          if (!globalRaf) {
+            globalRaf = requestAnimationFrame(() => {
+              cursorHue.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
+              cursorHue.style.opacity = "1";
+              globalRaf = 0;
+            });
+          }
+        }, { passive: true });
+        document.addEventListener("pointerleave", () => {
+          cursorHue.style.opacity = "0";
+        }, { passive: true });
+      }
+
+      document.querySelectorAll(".glass-reactive").forEach(surface => {
+        let rafId = 0;
+        let nextX = 0;
+        let nextY = 0;
+
+        surface.addEventListener("pointermove", e => {
+          if (e.pointerType === "touch") return;
+          const rect = surface.getBoundingClientRect();
+          nextX = e.clientX - rect.left;
+          nextY = e.clientY - rect.top;
+          if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+              surface.style.setProperty("--mouse-x", `${nextX.toFixed(1)}px`);
+              surface.style.setProperty("--mouse-y", `${nextY.toFixed(1)}px`);
+              surface.style.setProperty("--sheen-opacity", "1");
+              rafId = 0;
+            });
+          }
+        }, { passive: true });
+
+        surface.addEventListener("pointerleave", () => {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          surface.style.setProperty("--sheen-opacity", "0");
+        }, { passive: true });
+      });
+    }
+    initSpecularTracking();
+
+    /* =========================================================
+       Timezone & Schedule Logic
+       ========================================================= */
     function getTzOffsetMinutes(tz, date) {
       const utcDate = new Date(date.toLocaleString("en-US", { timeZone: "UTC" }));
       const tzDate = new Date(date.toLocaleString("en-US", { timeZone: tz }));
@@ -602,6 +2059,7 @@
     }
 
     let currentTzKey = detectDefaultTzKey();
+    let currentView = "classes";
 
     function getTzNow(tz) {
       const parts = new Intl.DateTimeFormat("en-US", {
@@ -671,13 +2129,13 @@
       const tzSlider = document.getElementById("tz-slider");
       if (activeTzBtn && tzSlider) {
         tzSlider.style.width = `${activeTzBtn.offsetWidth}px`;
-        tzSlider.style.transform = `translateX(${activeTzBtn.offsetLeft - 4}px)`;
+        tzSlider.style.transform = `translate3d(${activeTzBtn.offsetLeft - 4}px, 0, 0)`;
       }
       const activeViewBtn = document.querySelector(`#view-switcher .tz-btn[data-view="${currentView}"]`);
       const viewSlider = document.getElementById("view-slider");
       if (activeViewBtn && viewSlider) {
         viewSlider.style.width = `${activeViewBtn.offsetWidth}px`;
-        viewSlider.style.transform = `translateX(${activeViewBtn.offsetLeft - 4}px)`;
+        viewSlider.style.transform = `translate3d(${activeViewBtn.offsetLeft - 4}px, 0, 0)`;
       }
     }
 
@@ -687,7 +2145,7 @@
       try { localStorage.setItem(STORAGE_KEY, key); } catch (e) {}
 
       const cfg = TIMEZONES[key];
-      document.querySelectorAll(".tz-btn").forEach(btn => {
+      document.querySelectorAll("#tz-switcher .tz-btn").forEach(btn => {
         btn.setAttribute("aria-selected", String(btn.dataset.tz === key));
       });
       positionSlider();
@@ -701,8 +2159,6 @@
       renderLive();
       if (currentView === "calendar") renderCalendar();
     }
-
-    let currentView = "classes";
 
     const CALENDAR_MONTHS = [
       [2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2027,0],
@@ -779,42 +2235,33 @@
       if (isoDate < "2026-08-01") return { type: "none", label: "Before term start" };
       if (isoDate >= "2028-01-24") return { type: "complete", label: "Year 1 complete", noClass: true };
 
-      // Orientation
       if (tzKey === "ny" && isoDate === "2026-07-31") return { type: "orientation", label: "Orientation Day", noClass: true };
       if (tzKey !== "ny" && isoDate === "2026-08-01") return { type: "orientation", label: "Orientation Day", noClass: true };
 
-      // Winter Breaks
       if ((isoDate >= "2026-12-15" && isoDate <= "2026-12-31") || (isoDate >= "2027-12-15" && isoDate <= "2027-12-31")) {
         return { type: "winter", label: "Winter Break", noClass: true };
       }
-      // Ramadan & Eid al-Fitr break
       if (isoDate >= "2027-02-08" && isoDate <= "2027-03-11") {
         return { type: "ramadan", label: "Ramadan & Eid al-Fitr break", noClass: true };
       }
-      // Eid al-Adha holidays
       if (isoDate >= "2027-05-13" && isoDate <= "2027-05-18") {
         return { type: "holiday", label: "Eid al-Adha holidays", noClass: true };
       }
-      // UAE National Day
       if (isoDate === "2026-12-03" || isoDate === "2027-12-02") {
         return { type: "holiday", label: "UAE National Day", noClass: true };
       }
-      // Ijtima
       if (tzKey === "ny" && (isoDate === "2026-10-30" || isoDate === "2026-10-31")) {
         return { type: "holiday", label: "Ijtima (Fri & Sat)", noClass: true };
       }
       if (tzKey !== "ny" && (isoDate === "2026-10-31" || isoDate === "2026-11-01")) {
         return { type: "holiday", label: "Ijtima (Sat & Sun)", noClass: true };
       }
-      // Islamic New Year
       if ((tzKey === "ny" && isoDate === "2027-06-05") || (tzKey !== "ny" && isoDate === "2027-06-06")) {
         return { type: "holiday", label: "Islamic New Year", noClass: true };
       }
-      // New Year 2028
       if (tzKey !== "ny" && isoDate === "2028-01-01") {
         return { type: "holiday", label: "New Year", noClass: true };
       }
-      // Exams
       if ((tzKey === "ny" && isoDate >= "2027-02-04" && isoDate <= "2027-02-06") ||
           (tzKey !== "ny" && isoDate >= "2027-02-04" && isoDate <= "2027-02-07")) {
         return { type: "exam", label: "Term A exams" };
@@ -828,7 +2275,6 @@
         return { type: "exam", label: "Term C exams — Year 1 ends" };
       }
 
-      // Regular class day check
       const [y, m, d] = isoDate.split("-").map(Number);
       const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
       if (TZ_CAL_META[tzKey].classDays.includes(dow)) {
@@ -846,8 +2292,8 @@
 
       const grid = document.getElementById("calendar-grid");
       grid.innerHTML = CALENDAR_MONTHS.map(([year, month]) => {
-        const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay(); // 0=Sun..6=Sat
-        const mondayStartOffset = (firstDow + 6) % 7; // Mon=0..Sun=6
+        const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay();
+        const mondayStartOffset = (firstDow + 6) % 7;
         const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
         let cells = "";
         for (let i = 0; i < mondayStartOffset; i++) cells += `<td class="empty"></td>`;
@@ -898,20 +2344,18 @@
       const now = getTzNow(cfg.tz);
       const calEv = getCalendarEvent(now.isoDate, currentTzKey);
       const livePanel = document.querySelector(".live-panel");
-      livePanel.className = "live-panel" + (calEv.type !== "none" && calEv.type !== "class" ? ` event-${calEv.type}` : "");
+      livePanel.className = "live-panel glass-surface glass-reactive" + (calEv.type !== "none" && calEv.type !== "class" ? ` event-${calEv.type}` : "");
 
       const nowMins = now.hour*60 + now.minute + now.second/60;
       const active = [];
       const upcoming = [];
 
       cfg.schedule.forEach(item => {
-        // A slot ending after midnight belongs to the day on which it began.
         const start = minutes(item.start);
         const end = minutes(item.end);
         if (item.days.includes(now.day) && nowMins >= start && nowMins < Math.min(end,1440)) {
           active.push(item);
         }
-        // For post-midnight portions (12:00–12:30 AM), match the previous evening's session.
         if (end > 1440 && nowMins < end-1440 && item.days.includes((now.day+6)%7)) {
           active.push({...item, displayStart:0, displayEnd:end-1440, afterMidnight:true});
         }
@@ -931,20 +2375,19 @@
       const host = document.getElementById("live-content");
 
       if (calEv.noClass) {
-        const nextInfo = getNextClassInfo(cfg.schedule, now);
         const nextText = nextInfo ? `Next regular schedule: ${nextInfo.dayLabel} · ${rangeLabel(nextInfo.item)}` : "";
-        host.innerHTML = `<div class="live-empty" style="margin-top:22px">
-          <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:6px">There is no class today</div>
-          <div style="font-size:14px;font-weight:650;color:#fde68a">Reason: ${calEv.label}</div>
-          ${nextText ? `<div style="font-size:12px;margin-top:10px;opacity:.85">${nextText}</div>` : ""}
+        host.innerHTML = `<div class="live-empty">
+          <div class="live-empty-title">There is no class today</div>
+          <div class="live-empty-reason">Reason: ${calEv.label}</div>
+          ${nextText ? `<div class="live-empty-next">${nextText}</div>` : ""}
         </div>`;
         return;
       }
 
       if (calEv.type === "exam" && !uniqueActive.length) {
-        host.innerHTML = `<div class="live-empty" style="margin-top:22px">
-          <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:6px">Exam Day — ${calEv.label}</div>
-          <div style="font-size:13px;color:#fef3c7">Check your eMahad Campus portal for exam instructions and timing.</div>
+        host.innerHTML = `<div class="live-empty">
+          <div class="live-empty-title">Exam Day — ${calEv.label}</div>
+          <div class="live-empty-next">Check your eMahad Campus portal for exam instructions and timing.</div>
         </div>`;
         return;
       }
@@ -966,7 +2409,7 @@
           const items = sessionUpcoming.length
             ? sessionUpcoming.map(x => `<div class="next-item"><strong>${x.subject}</strong><span>${rangeLabel(x)}</span></div>`).join("")
             : `<div class="next-item"><strong>No more classes</strong><span>in this session today</span></div>`;
-          return `<div class="slot-detail" style="margin-top:14px;font-weight:800;color:#dce9f8">${session}</div><div class="next-list">${items}</div>`;
+          return `<div class="slot-section-label">${session}</div><div class="next-list">${items}</div>`;
         }).join("");
         const countdownMarkup = nextInfo
           ? `<div class="countdown-pill"><span class="countdown-dot"></span>Next: ${nextInfo.item.subject} (${nextInfo.dayLabel}) in ${formatCountdown(nextInfo.secondsUntil)}</div>`
@@ -1027,12 +2470,17 @@
       btn.addEventListener("click", () => setView(btn.dataset.view));
     });
     window.addEventListener("resize", positionSlider);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionSlider).catch(() => {});
+    }
 
     setTimezone(currentTzKey);
     setView("classes");
     setInterval(renderLive, 1000);
 
-    // Feedback Modal -> Direct /api/feedback (no login) + GitHub Issues & Copy fallback
+    /* =========================================================
+       Feedback Modal (Fluid Emergence) & Toast
+       ========================================================= */
     const GITHUB_ISSUES_URL = "https://github.com/Abdurs0188/mahad-portal/issues/new";
     const feedbackModal = document.getElementById("feedbackModal");
     const feedbackForm = document.getElementById("feedbackForm");
@@ -1040,14 +2488,21 @@
     const feedbackModalHint = document.getElementById("feedbackModalHint");
     let directFeedbackEnabled = false;
     let toastTimer = null;
+    let toastHideTimer = null;
+    let modalCloseTimer = null;
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       if (!el) return;
+      clearTimeout(toastTimer);
+      clearTimeout(toastHideTimer);
       el.textContent = msg;
       el.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+      requestAnimationFrame(() => el.classList.add("is-visible"));
+      toastTimer = setTimeout(() => {
+        el.classList.remove("is-visible");
+        toastHideTimer = setTimeout(() => { el.hidden = true; }, 240);
+      }, 2600);
     }
 
     fetch("/api/feedback")
@@ -1064,10 +2519,25 @@
       .catch(() => {});
 
     function openFeedbackModal() {
-      if (feedbackModal) feedbackModal.hidden = false;
+      if (!feedbackModal) return;
+      clearTimeout(modalCloseTimer);
+      feedbackModal.hidden = false;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          feedbackModal.classList.add("is-open");
+        });
+      });
     }
     function closeFeedbackModal() {
-      if (feedbackModal) feedbackModal.hidden = true;
+      if (!feedbackModal) return;
+      feedbackModal.classList.remove("is-open");
+      const delay = (reducedMotionQuery && reducedMotionQuery.matches) ? 0 : 280;
+      clearTimeout(modalCloseTimer);
+      modalCloseTimer = setTimeout(() => {
+        if (!feedbackModal.classList.contains("is-open")) {
+          feedbackModal.hidden = true;
+        }
+      }, delay);
     }
 
     document.getElementById("footerFeedbackBtn")?.addEventListener("click", openFeedbackModal);
@@ -1076,7 +2546,14 @@
       if (e.target === feedbackModal) closeFeedbackModal();
     });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && feedbackModal && !feedbackModal.hidden) closeFeedbackModal();
+      if (e.key === "Escape" && feedbackModal && !feedbackModal.hidden) {
+        closeFeedbackModal();
+        return;
+      }
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      if (e.key.toLowerCase() === "l" && !e.metaKey && !e.ctrlKey && !e.altKey && tag !== "input" && tag !== "textarea" && tag !== "select") {
+        toggleTheme();
+      }
     });
 
     function buildFeedbackPayload() {
