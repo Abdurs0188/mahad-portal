@@ -22,19 +22,16 @@
     })();
   </script>
   <style>
-    /* =========================================================
-       Dual-Theme Apple Liquid Glass Token System
-       ========================================================= */
+    /* light & dark theme vars */
     :root {
       color-scheme: light;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
-      /* Background Canvas */
       --bg-canvas: #F5F7FA;
       --bg-gradient: linear-gradient(155deg, rgba(245, 247, 250, 0.35) 0%, rgba(232, 240, 252, 0.45) 52%, rgba(243, 245, 250, 0.35) 100%);
 
-      /* Primary Glass Surfaces (Cards, Modals, Hero Panels) */
+      /* main glass cards & panels */
       --glass-primary: rgba(255, 255, 255, 0.72);
       --glass-primary-hover: rgba(255, 255, 255, 0.80);
       --glass-border: rgba(255, 255, 255, 0.85);
@@ -44,7 +41,6 @@
       --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.03);
       --glass-shadow-hover: 0 20px 48px rgba(15, 23, 42, 0.12), 0 4px 14px rgba(15, 23, 42, 0.05);
 
-      /* Secondary / Floating Glass (Topbar, Pills, Sub-slots) */
       --glass-secondary: rgba(255, 255, 255, 0.56);
       --glass-secondary-border: rgba(255, 255, 255, 0.76);
       --glass-topbar: rgba(248, 250, 253, 0.66);
@@ -53,7 +49,6 @@
       --glass-slider-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 248, 255, 0.88));
       --glass-slider-shadow: 0 3px 10px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1);
 
-      /* Slot & Nested Glass */
       --slot-bg: rgba(255, 255, 255, 0.48);
       --slot-border: rgba(255, 255, 255, 0.72);
       --slot-current-bg: rgba(255, 255, 255, 0.88);
@@ -61,14 +56,12 @@
       --next-item-bg: rgba(241, 245, 252, 0.68);
       --next-item-border: rgba(15, 23, 42, 0.06);
 
-      /* Typography & Contrast (WCAG AA+) */
       --ink: #0f172a;
       --heading: #102344;
       --muted: #475569;
       --subtle: #64748b;
       --eyebrow: #005ec4;
 
-      /* Accents */
       --accent: #007aff;
       --accent-strong: #005ecb;
       --accent-soft: rgba(0, 122, 255, 0.12);
@@ -77,7 +70,7 @@
       --btn-primary-hover: linear-gradient(180deg, #1e437a 0%, #15305c 100%);
       --btn-primary-shadow: 0 6px 18px rgba(16, 35, 68, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 
-      /* Specular & Ambient Orbs (Light Blue Cursor Hue) */
+      /* cursor glow & bg orbs */
       --specular-sheen-core: rgba(56, 152, 255, 0.24);
       --specular-sheen-mid: rgba(125, 200, 255, 0.14);
       --specular-sheen-edge: rgba(186, 230, 253, 0.05);
@@ -86,7 +79,6 @@
       --orb-2: radial-gradient(circle, rgba(196, 181, 253, 0.48) 0%, rgba(221, 214, 254, 0.20) 48%, transparent 72%);
       --orb-3: radial-gradient(circle, rgba(153, 246, 228, 0.44) 0%, rgba(167, 243, 208, 0.18) 48%, transparent 72%);
 
-      /* Modals & Inputs */
       --backdrop-scrim: rgba(15, 23, 42, 0.32);
       --input-bg: rgba(248, 250, 253, 0.78);
       --input-bg-focus: rgba(255, 255, 255, 0.96);
@@ -95,7 +87,7 @@
       --toast-bg: rgba(16, 35, 68, 0.88);
       --toast-ink: #ffffff;
 
-      /* Calendar surfaces (kept lightweight for 60fps 18-month scrolling) */
+      /* calendar (kept light so scrolling stays smooth) */
       --cal-card-bg: rgba(255, 255, 255, 0.76);
       --cal-card-border: rgba(255, 255, 255, 0.88);
       --cal-month-head: rgba(16, 35, 68, 0.92);
@@ -103,7 +95,6 @@
       --cal-cell-border: rgba(15, 23, 42, 0.07);
       --cal-cell-empty: rgba(241, 245, 249, 0.55);
 
-      /* Live Status */
       --live-dot: #10b981;
       --live-dot-ring: rgba(16, 185, 129, 0.22);
       --live-tint: linear-gradient(135deg, rgba(0, 122, 255, 0.07) 0%, rgba(99, 102, 241, 0.04) 100%);
@@ -112,11 +103,9 @@
     :root[data-theme="dark"] {
       color-scheme: dark;
 
-      /* Background Canvas */
       --bg-canvas: #0B0D12;
       --bg-gradient: linear-gradient(155deg, rgba(11, 13, 18, 0.25) 0%, rgba(16, 22, 34, 0.38) 52%, rgba(12, 16, 24, 0.25) 100%);
 
-      /* Primary Glass Surfaces */
       --glass-primary: rgba(24, 28, 38, 0.68);
       --glass-primary-hover: rgba(30, 35, 48, 0.76);
       --glass-border: rgba(255, 255, 255, 0.14);
@@ -126,7 +115,6 @@
       --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.28);
       --glass-shadow-hover: 0 26px 64px rgba(0, 0, 0, 0.62), 0 6px 20px rgba(56, 152, 255, 0.10);
 
-      /* Secondary / Floating Glass */
       --glass-secondary: rgba(24, 28, 38, 0.52);
       --glass-secondary-border: rgba(255, 255, 255, 0.11);
       --glass-topbar: rgba(14, 17, 25, 0.68);
@@ -135,7 +123,6 @@
       --glass-slider-bg: linear-gradient(180deg, rgba(56, 152, 255, 0.34), rgba(10, 132, 255, 0.24));
       --glass-slider-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.26);
 
-      /* Slot & Nested Glass */
       --slot-bg: rgba(255, 255, 255, 0.05);
       --slot-border: rgba(255, 255, 255, 0.11);
       --slot-current-bg: rgba(56, 152, 255, 0.14);
@@ -143,14 +130,12 @@
       --next-item-bg: rgba(255, 255, 255, 0.055);
       --next-item-border: rgba(255, 255, 255, 0.08);
 
-      /* Typography & Contrast (WCAG AA+) */
       --ink: #f1f5f9;
       --heading: #ffffff;
       --muted: #a3b1c6;
       --subtle: #8b9bb4;
       --eyebrow: #7cc4ff;
 
-      /* Accents */
       --accent: #3898ff;
       --accent-strong: #60a5fa;
       --accent-soft: rgba(56, 152, 255, 0.18);
@@ -159,7 +144,7 @@
       --btn-primary-hover: linear-gradient(180deg, #429dff 0%, #1582f5 100%);
       --btn-primary-shadow: 0 8px 22px rgba(10, 132, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 
-      /* Specular & Ambient Orbs (Light Blue Cursor Hue) */
+      /* cursor glow & bg orbs */
       --specular-sheen-core: rgba(110, 185, 255, 0.20);
       --specular-sheen-mid: rgba(56, 152, 255, 0.10);
       --specular-sheen-edge: rgba(14, 165, 233, 0.03);
@@ -168,7 +153,6 @@
       --orb-2: radial-gradient(circle, rgba(99, 102, 241, 0.21) 0%, rgba(139, 92, 246, 0.07) 50%, transparent 72%);
       --orb-3: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, rgba(56, 189, 248, 0.06) 50%, transparent 72%);
 
-      /* Modals & Inputs */
       --backdrop-scrim: rgba(4, 6, 12, 0.62);
       --input-bg: rgba(12, 16, 24, 0.68);
       --input-bg-focus: rgba(18, 24, 36, 0.90);
@@ -177,7 +161,6 @@
       --toast-bg: rgba(28, 34, 48, 0.88);
       --toast-ink: #f8fafc;
 
-      /* Calendar surfaces */
       --cal-card-bg: rgba(24, 28, 38, 0.72);
       --cal-card-border: rgba(255, 255, 255, 0.12);
       --cal-month-head: rgba(30, 41, 66, 0.95);
@@ -185,7 +168,6 @@
       --cal-cell-border: rgba(255, 255, 255, 0.07);
       --cal-cell-empty: rgba(255, 255, 255, 0.025);
 
-      /* Live Status */
       --live-dot: #30d158;
       --live-dot-ring: rgba(48, 209, 88, 0.22);
       --live-tint: linear-gradient(135deg, rgba(56, 152, 255, 0.11) 0%, rgba(99, 102, 241, 0.06) 100%);
@@ -211,7 +193,6 @@
       overflow-x: hidden;
     }
 
-    /* Seamless 300ms Light/Dark Theme Crossfade */
     html.theme-transitioning,
     html.theme-transitioning body,
     html.theme-transitioning .topbar,
@@ -249,9 +230,7 @@
         box-shadow 300ms ease !important;
     }
 
-    /* =========================================================
-       Ambient Background Canvas & Drifting Orbs
-       ========================================================= */
+    /* bg canvas & floating orbs */
     .bg-canvas {
       position: fixed;
       inset: 0;
@@ -325,9 +304,7 @@
       100% { transform: translate3d(-38px, -14px, 0) scale(0.97); }
     }
 
-    /* =========================================================
-       Pointer-Tracking Specular Glass Surfaces
-       ========================================================= */
+    /* glass cards + cursor sheen */
     .glass-surface {
       background: var(--glass-primary);
       backdrop-filter: blur(20px) saturate(180%);
@@ -374,9 +351,7 @@
       box-shadow: var(--glass-rim-highlight), 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
-    /* =========================================================
-       Topbar Navigation & Pill Controls
-       ========================================================= */
+    /* topbar */
     .topbar {
       min-height: 70px;
       display: flex;
@@ -548,9 +523,6 @@
     }
     .theme-toggle:hover svg { transform: rotate(15deg) scale(1.06); }
 
-    /* =========================================================
-       Main Layout & Intro
-       ========================================================= */
     main {
       width: min(clamp(1080px, 78vw, 1440px), calc(100% - clamp(24px, 4vw, 64px)));
       margin: clamp(20px, 3vw, 44px) auto clamp(36px, 5vw, 68px);
@@ -597,9 +569,7 @@
       line-height: 1.55;
     }
 
-    /* =========================================================
-       Hero Live Schedule Panel (Liquid Glass)
-       ========================================================= */
+    /* live schedule hero */
     .live-panel {
       border-radius: 24px;
       padding: 26px 28px;
@@ -801,7 +771,7 @@
       flex: 0 0 6px;
     }
 
-    /* Live Panel Event Themes (Dual-Mode Glass Tints) */
+    /* live panel state tints */
     .live-panel.event-holiday {
       background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, rgba(185, 28, 28, 0.06) 100%);
       border-color: rgba(239, 68, 68, 0.34);
@@ -861,9 +831,7 @@
       background-image: linear-gradient(135deg, rgba(100, 116, 139, 0.14) 0%, rgba(71, 85, 105, 0.06) 100%);
     }
 
-    /* =========================================================
-       Section Headings, Class Cards & Recordings Banner
-       ========================================================= */
+    /* class cards & recordings banner */
     .section-heading {
       display: flex;
       align-items: end;
@@ -1032,7 +1000,6 @@
       background: var(--accent-soft);
     }
 
-    /* Schedule Panel */
     .schedule-panel {
       border-radius: 24px;
       padding: 20px;
@@ -1059,9 +1026,7 @@
     }
     .schedule-caption b { color: var(--heading); }
 
-    /* =========================================================
-       Calendar View (Dual-Theme Glass)
-       ========================================================= */
+    /* calendar */
     .cal-header-card {
       border-radius: 22px;
       padding: 18px 22px;
@@ -1127,7 +1092,7 @@
       gap: 10px;
       margin-bottom: 18px;
     }
-    /* Lightweight glass-tinted cards without heavy stacked blur for 60fps scroll */
+    /* lighter glass here so 18-month scroll doesnt lag */
     .cal-month {
       background: var(--cal-card-bg);
       border: 1px solid var(--cal-card-border);
@@ -1223,9 +1188,6 @@
       line-height: 1.5;
     }
 
-    /* =========================================================
-       Footer & Feedback Pill
-       ========================================================= */
     footer {
       text-align: center;
       color: var(--muted);
@@ -1278,9 +1240,6 @@
       transition-duration: 110ms;
     }
 
-    /* =========================================================
-       Modal Overlay & Fluid Emergence
-       ========================================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1483,9 +1442,7 @@
       transform: translate3d(-50%, 0, 0) scale(1);
     }
 
-    /* =========================================================
-       Responsive Breakpoints (Very Large Desktop -> Small Phone)
-       ========================================================= */
+    /* responsive tweaks (big desktops down to small phones) */
     @media (min-width: 1600px) {
       .topbar { padding: 12px clamp(32px, 5vw, 88px); min-height: 76px; }
       .classes { gap: 22px; }
@@ -1544,7 +1501,7 @@
       h2 { font-size: 17px; }
       .section-note { font-size: 11.5px; }
 
-      /* 2-column compact class grid on mobile to minimize scrolling */
+      /* 2-col grid on mobile so u dont have to scroll forever */
       .classes { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .class-card { padding: 13px; min-height: 0; border-radius: 16px; }
       .class-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 16px; }
@@ -1592,9 +1549,7 @@
       .calendar-grid { grid-template-columns: 1fr; }
     }
 
-    /* =========================================================
-       Accessibility & Motion Guardrails
-       ========================================================= */
+    /* reduced motion / transparency */
     @media (prefers-reduced-motion: reduce) {
       .bg-orb { animation: none !important; }
       .cursor-hue { display: none !important; }
@@ -1848,7 +1803,7 @@
       Fiqh: "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=join&id=59497&bn=1893"
     };
 
-    const TIMEZONES = {
+    const tzConfig = {
       ny: {
         tz: "America/New_York",
         liveSubtitle: "Automatically matched to the current New York time.",
@@ -1919,14 +1874,12 @@
 
     const weekdayNumber = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
     const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    const STORAGE_KEY = "mahad_portal_tz";
-    const THEME_KEY = "mahad_portal_theme";
+    const tzKey = "mahad_portal_tz";
+    const themeKey = "mahad_portal_theme";
 
-    /* =========================================================
-       Dual-Theme Switcher & Seamless Crossfade
-       ========================================================= */
-    const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
-    const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    /* theme toggle */
+    const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+    const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     let themeCrossfadeTimer = null;
 
     function getCurrentTheme() {
@@ -1949,12 +1902,12 @@
       const iconEl = document.getElementById("theme-icon");
       const labelEl = document.getElementById("theme-label");
       const btnEl = document.getElementById("theme-toggle");
-      if (iconEl) iconEl.innerHTML = next === "dark" ? SUN_SVG : MOON_SVG;
+      if (iconEl) iconEl.innerHTML = next === "dark" ? sunIcon : moonIcon;
       if (labelEl) labelEl.textContent = next === "dark" ? "Light" : "Dark";
       if (btnEl) btnEl.setAttribute("aria-pressed", String(next === "dark"));
 
       if (persist) {
-        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+        try { localStorage.setItem(themeKey, next); } catch (_) {}
       }
       requestAnimationFrame(positionSlider);
     }
@@ -1967,9 +1920,7 @@
     document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
     applyTheme(getCurrentTheme(), false, false);
 
-    /* =========================================================
-       Pointer-Tracking Specular Light Response
-       ========================================================= */
+    /* cursor glow / specular tracking */
     const reducedMotionQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
     function initSpecularTracking() {
       if (reducedMotionQuery && reducedMotionQuery.matches) return;
@@ -2024,9 +1975,7 @@
     }
     initSpecularTracking();
 
-    /* =========================================================
-       Timezone & Schedule Logic
-       ========================================================= */
+    /* timezone & schedule */
     function getTzOffsetMinutes(tz, date) {
       const utcDate = new Date(date.toLocaleString("en-US", { timeZone: "UTC" }));
       const tzDate = new Date(date.toLocaleString("en-US", { timeZone: tz }));
@@ -2035,8 +1984,8 @@
 
     function detectDefaultTzKey() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved && TIMEZONES[saved]) return saved;
+        const saved = localStorage.getItem(tzKey);
+        if (saved && tzConfig[saved]) return saved;
         const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
         if (localTz === "Asia/Kolkata" || localTz === "Asia/Calcutta") return "india";
         if (localTz === "Asia/Dubai" || localTz === "Asia/Muscat") return "uae";
@@ -2046,7 +1995,7 @@
         const userOffset = -now.getTimezoneOffset();
         let bestKey = "ny";
         let bestDiff = Infinity;
-        for (const [key, cfg] of Object.entries(TIMEZONES)) {
+        for (const [key, cfg] of Object.entries(tzConfig)) {
           const diff = Math.abs(getTzOffsetMinutes(cfg.tz, now) - userOffset);
           if (diff < bestDiff) {
             bestDiff = diff;
@@ -2140,11 +2089,11 @@
     }
 
     function setTimezone(key) {
-      if (!TIMEZONES[key]) return;
+      if (!tzConfig[key]) return;
       currentTzKey = key;
-      try { localStorage.setItem(STORAGE_KEY, key); } catch (e) {}
+      try { localStorage.setItem(tzKey, key); } catch (e) {}
 
-      const cfg = TIMEZONES[key];
+      const cfg = tzConfig[key];
       document.querySelectorAll("#tz-switcher .tz-btn").forEach(btn => {
         btn.setAttribute("aria-selected", String(btn.dataset.tz === key));
       });
@@ -2160,15 +2109,15 @@
       if (currentView === "calendar") renderCalendar();
     }
 
-    const CALENDAR_MONTHS = [
+    const calMonths = [
       [2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2027,0],
       [2027,1],[2027,2],[2027,3],[2027,4],[2027,5],[2027,6],
       [2027,7],[2027,8],[2027,9],[2027,10],[2027,11],[2028,0]
     ];
 
-    const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-    const TZ_CAL_META = {
+    const tzCalMeta = {
       ny: {
         badge: "New York (EST / EDT)",
         subtitle: "Aug 2026 – Jan 2028 · Adjusted for New York time (Thu, Fri, Sat)",
@@ -2277,21 +2226,21 @@
 
       const [y, m, d] = isoDate.split("-").map(Number);
       const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-      if (TZ_CAL_META[tzKey].classDays.includes(dow)) {
+      if (tzCalMeta[tzKey].classDays.includes(dow)) {
         return { type: "class", label: "Class day" };
       }
       return { type: "none", label: "No class scheduled" };
     }
 
     function renderCalendar() {
-      const meta = TZ_CAL_META[currentTzKey];
-      const now = getTzNow(TIMEZONES[currentTzKey].tz);
+      const meta = tzCalMeta[currentTzKey];
+      const now = getTzNow(tzConfig[currentTzKey].tz);
       document.getElementById("cal-subtitle").textContent = meta.subtitle;
       document.getElementById("cal-tz-badge").textContent = meta.badge;
       document.getElementById("cal-class-times").textContent = meta.classTimes;
 
       const grid = document.getElementById("calendar-grid");
-      grid.innerHTML = CALENDAR_MONTHS.map(([year, month]) => {
+      grid.innerHTML = calMonths.map(([year, month]) => {
         const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay();
         const mondayStartOffset = (firstDow + 6) % 7;
         const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
@@ -2315,7 +2264,7 @@
         }
 
         return `<div class="cal-month">
-          <div class="cal-month-title">${MONTH_NAMES[month]} ${year}</div>
+          <div class="cal-month-title">${monthNames[month]} ${year}</div>
           <table class="cal-table">
             <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
             <tbody>${rows.join("")}</tbody>
@@ -2340,7 +2289,7 @@
     }
 
     function renderLive() {
-      const cfg = TIMEZONES[currentTzKey];
+      const cfg = tzConfig[currentTzKey];
       const now = getTzNow(cfg.tz);
       const calEv = getCalendarEvent(now.isoDate, currentTzKey);
       const livePanel = document.querySelector(".live-panel");
@@ -2478,10 +2427,8 @@
     setView("classes");
     setInterval(renderLive, 1000);
 
-    /* =========================================================
-       Feedback Modal (Fluid Emergence) & Toast
-       ========================================================= */
-    const GITHUB_ISSUES_URL = "https://github.com/Abdurs0188/mahad-portal/issues/new";
+    /* feedback modal & toast */
+    const issuesUrl = "https://github.com/Abdurs0188/mahad-portal/issues/new";
     const feedbackModal = document.getElementById("feedbackModal");
     const feedbackForm = document.getElementById("feedbackForm");
     const feedbackSubmitBtn = document.getElementById("feedbackSubmitBtn");
@@ -2610,7 +2557,7 @@
         }
       }
       const params = new URLSearchParams({ title: payload.title, body: payload.body, labels: payload.label });
-      window.open(`${GITHUB_ISSUES_URL}?${params.toString()}`, "_blank", "noopener");
+      window.open(`${issuesUrl}?${params.toString()}`, "_blank", "noopener");
       closeFeedbackModal();
       feedbackForm.reset();
       document.getElementById("feedbackIncludeContext").checked = true;
