@@ -111,8 +111,65 @@
     .schedule-panel img {display:block;width:100%;height:auto;border-radius:12px}
     .schedule-caption {display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin:13px 2px 0}
     .schedule-caption b {color:#3d5879}
-    footer {text-align:center;color:#8995a6;font-size:12px;padding:4px 18px 30px}
+    footer {text-align:center;color:#8995a6;font-size:12px;padding:4px 18px 34px}
     .author-credit {display:inline-block;margin-top:8px;font-size:9px;color:#aab3c0;letter-spacing:.2px}
+    .footer-actions {margin-top:12px;display:flex;justify-content:center}
+    .footer-feedback-btn {
+      appearance:none;border:1px solid #d7e1ee;background:#fff;color:var(--navy);
+      font-family:inherit;font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;
+      cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+      box-shadow:0 4px 14px rgba(16,35,68,.06);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+    }
+    .footer-feedback-btn:hover {transform:translateY(-1px);border-color:#9fb6d4;box-shadow:0 8px 20px rgba(16,35,68,.1)}
+    .modal-overlay {
+      position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
+      background:rgba(16,35,68,.46);backdrop-filter:blur(6px);
+    }
+    .modal-overlay[hidden] {display:none}
+    .modal-card {
+      width:min(100%,500px);max-height:90vh;overflow-y:auto;background:#fff;
+      border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 64px rgba(16,35,68,.24);
+    }
+    .modal-header {
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:16px 20px;border-bottom:1px solid var(--line);
+    }
+    .modal-header h2 {margin:0;font-size:17px;color:var(--navy)}
+    .modal-close {
+      appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);
+      width:32px;height:32px;border-radius:999px;font-size:16px;cursor:pointer;display:grid;place-items:center;
+    }
+    .modal-close:hover {background:#edf2f8;color:var(--navy)}
+    .modal-body {padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+    .modal-hint {margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+    .modal-body label {display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:650;color:var(--navy)}
+    .modal-body input[type="text"], .modal-body select, .modal-body textarea {
+      width:100%;font:inherit;font-size:13px;font-weight:450;color:var(--ink);
+      background:#f8fafd;border:1px solid #d8e2ef;border-radius:10px;padding:9px 11px;
+    }
+    .modal-body textarea {resize:vertical;min-height:92px}
+    .modal-body input:focus, .modal-body select:focus, .modal-body textarea:focus {
+      outline:none;border-color:#4a7ebb;box-shadow:0 0 0 3px rgba(74,126,187,.16);background:#fff;
+    }
+    .modal-body label.inline-check {flex-direction:row;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer}
+    .modal-body label.inline-check input {accent-color:var(--navy);margin:0}
+    .modal-footer {display:flex;justify-content:flex-end;gap:8px;padding-top:6px;flex-wrap:wrap}
+    .modal-btn {
+      appearance:none;font:inherit;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:10px;cursor:pointer;
+      transition:background .16s ease,transform .14s ease,border-color .16s ease;
+    }
+    .modal-btn.secondary {border:1px solid #d7e1ee;background:#fff;color:var(--navy)}
+    .modal-btn.secondary:hover {background:#f2f6fb}
+    .modal-btn.primary {border:1px solid var(--navy);background:var(--navy);color:#fff}
+    .modal-btn.primary:hover:not(:disabled) {background:#244b7b}
+    .modal-btn:disabled {opacity:.6;cursor:not-allowed}
+    .honeypot-field {position:absolute;left:-9999px;opacity:0;pointer-events:none;height:0;width:0}
+    .toast {
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:120;
+      background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;
+      font-size:12.5px;font-weight:650;box-shadow:0 12px 30px rgba(16,35,68,.28);
+    }
+    .toast[hidden] {display:none}
 
     .live-panel {
       background:linear-gradient(125deg,#102344 0%,#1b3d68 100%);
@@ -372,7 +429,56 @@
       </div>
     </div>
   </main>
-  <footer>Traditional Islamic Learning Program · 2026<br><span class="author-credit">Author: Abdurrahmaan Shaikh</span></footer>
+  <footer>
+    Traditional Islamic Learning Program · 2026<br>
+    <span class="author-credit">Author: Abdurrahmaan Shaikh</span>
+    <div class="footer-actions">
+      <button type="button" class="footer-feedback-btn" id="footerFeedbackBtn">💬 Send Feedback</button>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="feedbackTitle">💬 Feedback, Bugs &amp; Ideas</h2>
+        <button type="button" class="modal-close" id="closeFeedbackBtn" aria-label="Close">✕</button>
+      </div>
+      <form class="modal-body" id="feedbackForm">
+        <p class="modal-hint" id="feedbackModalHint">Spotted a broken link, schedule issue, or have an idea for Mahad Portal? Send it straight to Abdurrahmaan.</p>
+        <input type="text" id="feedbackWebsite" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>
+          <span>Type</span>
+          <select id="feedbackType" required>
+            <option value="bug">🐞 Bug Report</option>
+            <option value="enhancement">💡 New Feature / Idea</option>
+            <option value="schedule">📅 Schedule / Class Link Issue</option>
+            <option value="feedback">💬 General Feedback</option>
+          </select>
+        </label>
+        <label>
+          <span>Short Summary</span>
+          <input type="text" id="feedbackSummary" placeholder="e.g. Friday schedule time or broken link" required>
+        </label>
+        <label>
+          <span>Details</span>
+          <textarea id="feedbackDetails" placeholder="Describe what happened or what you'd love to see added…" required></textarea>
+        </label>
+        <label>
+          <span>Your Name / Email (optional)</span>
+          <input type="text" id="feedbackContact" placeholder="Optional — only if you want a follow-up">
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="feedbackIncludeContext" checked> Include current timezone &amp; browser info
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="modal-btn secondary" id="copyFeedbackBtn">📋 Copy Text</button>
+          <button type="submit" class="modal-btn primary" id="feedbackSubmitBtn">Submit on GitHub Issues ↗</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     const classLinks = {
@@ -925,6 +1031,131 @@
     setTimezone(currentTzKey);
     setView("classes");
     setInterval(renderLive, 1000);
+
+    // Feedback Modal -> Direct /api/feedback (no login) + GitHub Issues & Copy fallback
+    const GITHUB_ISSUES_URL = "https://github.com/Abdurs0188/mahad-portal/issues/new";
+    const feedbackModal = document.getElementById("feedbackModal");
+    const feedbackForm = document.getElementById("feedbackForm");
+    const feedbackSubmitBtn = document.getElementById("feedbackSubmitBtn");
+    const feedbackModalHint = document.getElementById("feedbackModalHint");
+    let directFeedbackEnabled = false;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    fetch("/api/feedback")
+      .then(r => (r.ok ? r.json() : null))
+      .then(cfg => {
+        if (cfg && cfg.directSubmit) {
+          directFeedbackEnabled = true;
+          if (feedbackSubmitBtn) feedbackSubmitBtn.textContent = "Submit Feedback";
+          if (feedbackModalHint) {
+            feedbackModalHint.textContent = "Spotted a broken link, schedule issue, or have an idea for Mahad Portal? Send it straight to Abdurrahmaan — no login required.";
+          }
+        }
+      })
+      .catch(() => {});
+
+    function openFeedbackModal() {
+      if (feedbackModal) feedbackModal.hidden = false;
+    }
+    function closeFeedbackModal() {
+      if (feedbackModal) feedbackModal.hidden = true;
+    }
+
+    document.getElementById("footerFeedbackBtn")?.addEventListener("click", openFeedbackModal);
+    document.getElementById("closeFeedbackBtn")?.addEventListener("click", closeFeedbackModal);
+    feedbackModal?.addEventListener("click", e => {
+      if (e.target === feedbackModal) closeFeedbackModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && feedbackModal && !feedbackModal.hidden) closeFeedbackModal();
+    });
+
+    function buildFeedbackPayload() {
+      const type = document.getElementById("feedbackType").value;
+      const summary = document.getElementById("feedbackSummary").value.trim();
+      const details = document.getElementById("feedbackDetails").value.trim();
+      const contact = document.getElementById("feedbackContact").value.trim();
+      const website = document.getElementById("feedbackWebsite").value.trim();
+      const includeContext = document.getElementById("feedbackIncludeContext").checked;
+      const typeLabels = {
+        bug: "Bug",
+        enhancement: "Idea",
+        schedule: "Schedule",
+        feedback: "Feedback"
+      };
+      const title = `[${typeLabels[type] || "Feedback"}] ${summary}`;
+      const lines = [details];
+      if (contact) lines.push("", `**From:** ${contact}`);
+      if (includeContext) {
+        lines.push("", "---", "**Context**");
+        lines.push(`- Timezone: ${currentTzKey} | View: ${currentView}`);
+        lines.push(`- Page URL: ${window.location.href}`);
+        lines.push(`- Browser: ${navigator.userAgent}`);
+      }
+      return { title, body: lines.join("\n"), label: type, summary, details, contact, website };
+    }
+
+    feedbackForm?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const payload = buildFeedbackPayload();
+      const prevLabel = feedbackSubmitBtn ? feedbackSubmitBtn.textContent : "";
+      if (feedbackSubmitBtn) {
+        feedbackSubmitBtn.disabled = true;
+        feedbackSubmitBtn.textContent = "Sending…";
+      }
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          closeFeedbackModal();
+          feedbackForm.reset();
+          document.getElementById("feedbackIncludeContext").checked = true;
+          showToast("Feedback sent! JazakAllahu khayran ✓");
+          return;
+        }
+      } catch (_) {}
+      finally {
+        if (feedbackSubmitBtn) {
+          feedbackSubmitBtn.disabled = false;
+          feedbackSubmitBtn.textContent = prevLabel || (directFeedbackEnabled ? "Submit Feedback" : "Submit on GitHub Issues ↗");
+        }
+      }
+      const params = new URLSearchParams({ title: payload.title, body: payload.body, labels: payload.label });
+      window.open(`${GITHUB_ISSUES_URL}?${params.toString()}`, "_blank", "noopener");
+      closeFeedbackModal();
+      feedbackForm.reset();
+      document.getElementById("feedbackIncludeContext").checked = true;
+      showToast("Opening GitHub Issues to submit feedback ↗");
+    });
+
+    document.getElementById("copyFeedbackBtn")?.addEventListener("click", async () => {
+      const summary = document.getElementById("feedbackSummary").value.trim();
+      const details = document.getElementById("feedbackDetails").value.trim();
+      if (!summary && !details) {
+        showToast("Write a summary or details first.");
+        return;
+      }
+      const { title, body } = buildFeedbackPayload();
+      const fullText = `${title}\n\n${body}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showToast("Feedback copied to clipboard 📋");
+      } catch (_) {
+        prompt("Copy your feedback:", fullText);
+      }
+    });
   </script>
 </body>
 </html>
