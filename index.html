@@ -1769,6 +1769,104 @@
         transition: none !important;
       }
     }
+
+    /* changelog pill, modal & update toast */
+    .changelog-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--accent, #007aff);
+      box-shadow: 0 0 8px rgba(56, 152, 255, 0.75);
+      display: inline-block;
+    }
+    .changelog-dot[hidden] { display: none; }
+    .changelog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 58vh;
+      overflow-y: auto;
+    }
+    .changelog-entry {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-secondary-border);
+      background: var(--glass-secondary);
+    }
+    .changelog-entry.is-latest {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .changelog-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .changelog-ver {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--eyebrow);
+    }
+    .changelog-date {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .changelog-entry-title {
+      margin: 4px 0 6px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .changelog-items {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .update-banner-toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9400;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      padding: 10px 14px;
+      border-radius: 9999px;
+      background: var(--glass-primary);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim-highlight), var(--glass-shadow);
+      color: var(--ink);
+      font-size: 0.83rem;
+    }
+    .update-banner-btn {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: var(--btn-primary-bg);
+      color: #fff;
+      border-radius: 9999px;
+      padding: 5px 12px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .update-banner-close {
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.7;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+    }
   </style>
 </head>
 <body>
@@ -1801,6 +1899,7 @@
         <span id="theme-label">Dark</span>
       </button>
       <button type="button" class="theme-toggle" id="takeTourBtn" title="Take interactive site tour" aria-label="Take interactive site tour">✨ Tour</button>
+      <button type="button" class="theme-toggle" id="openChangelogBtn" title="View portal updates &amp; changelog" aria-label="View portal updates">📜 Updates <span class="changelog-dot" hidden></span></button>
       <div class="year-pill">2026 · 1st Year</div>
     </div>
   </header>
@@ -3043,6 +3142,124 @@
       let seen = false;
       try { seen = localStorage.getItem(storageKey) === "done"; } catch (_) {}
       if (!seen) setTimeout(start, 600);
+    })();
+  </script>
+  <script>
+    (() => {
+      const seenKey = "mahad-portal-changelog-seen-v1";
+      const latestVersion = "2.4";
+      const entries = [
+        {
+          version: "v2.4",
+          date: "Dec 2026",
+          title: "Interactive Portal Tour & Changelog",
+          items: [
+            "Added Apple Liquid Glass Spotlight Tour covering timezone switching, live status, recordings, and Calendar view.",
+            "Added What's New updates modal and update notifications."
+          ]
+        },
+        {
+          version: "v2.3",
+          date: "Dec 2026",
+          title: "Apple Liquid Glass & Multi-Timezone Live Hub",
+          items: [
+            "Redesigned with dual-theme Light & Dark Liquid Glass, light-blue cursor hue, and compact mobile layout.",
+            "Added live class status, countdown timer, and 3-timezone switching (New York, UAE, India)."
+          ]
+        },
+        {
+          version: "v2.2",
+          date: "Nov 2026",
+          title: "18-Month Academic Calendar & Feedback",
+          items: [
+            "Added color-coded 18-month academic calendar with holidays, breaks, and exam dates.",
+            "Added always-visible footer Send Feedback button with no-login submission."
+          ]
+        }
+      ];
+
+      function ensureModal() {
+        let modal = document.getElementById("changelogModal");
+        if (modal) return modal;
+        modal = document.createElement("div");
+        modal.className = "modal-overlay";
+        modal.id = "changelogModal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-labelledby", "changelogTitle");
+        modal.hidden = true;
+        modal.innerHTML = `
+          <div class="modal-card glass-surface">
+            <div class="modal-head">
+              <h2 id="changelogTitle">📜 What's New</h2>
+              <button type="button" class="modal-close" data-close-modal="changelogModal" aria-label="Close">✕</button>
+            </div>
+            <div class="changelog-list">
+              ${entries.map((e, i) => `
+                <article class="changelog-entry${i === 0 ? " is-latest" : ""}">
+                  <div class="changelog-entry-head">
+                    <span class="changelog-ver">${e.version}</span>
+                    <span class="changelog-date">${e.date}</span>
+                  </div>
+                  <h3 class="changelog-entry-title">${e.title}</h3>
+                  <ul class="changelog-items">
+                    ${e.items.map(it => `<li>${it}</li>`).join("")}
+                  </ul>
+                </article>
+              `).join("")}
+            </div>
+            <div class="modal-actions" style="margin-top:14px;">
+              <button type="button" class="modal-btn primary" data-close-modal="changelogModal">Got it</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        modal.querySelectorAll('[data-close-modal="changelogModal"]').forEach(b => {
+          b.addEventListener("click", () => { modal.hidden = true; });
+        });
+        modal.addEventListener("click", e => {
+          if (e.target === modal) modal.hidden = true;
+        });
+        return modal;
+      }
+
+      function markSeen() {
+        try { localStorage.setItem(seenKey, latestVersion); } catch (_) {}
+        document.querySelectorAll(".changelog-dot").forEach(d => { d.hidden = true; });
+        document.getElementById("updateBannerToast")?.remove();
+      }
+
+      function openChangelog() {
+        const modal = ensureModal();
+        modal.hidden = false;
+        markSeen();
+      }
+
+      function showUpdateBanner() {
+        if (document.getElementById("updateBannerToast")) return;
+        const banner = document.createElement("div");
+        banner.id = "updateBannerToast";
+        banner.className = "update-banner-toast";
+        banner.innerHTML = `
+          <span>✨ <strong>New update (${entries[0].version})</strong>: ${entries[0].title}</span>
+          <button type="button" class="update-banner-btn" id="updateBannerViewBtn">What's New</button>
+          <button type="button" class="update-banner-close" aria-label="Dismiss">✕</button>
+        `;
+        document.body.appendChild(banner);
+        banner.querySelector("#updateBannerViewBtn").addEventListener("click", openChangelog);
+        banner.querySelector(".update-banner-close").addEventListener("click", markSeen);
+      }
+
+      document.getElementById("openChangelogBtn")?.addEventListener("click", openChangelog);
+      window.MAHAD_PORTAL_CHANGELOG = { open: openChangelog, version: latestVersion };
+
+      let seen = null;
+      try { seen = localStorage.getItem(seenKey); } catch (_) {}
+      if (seen !== latestVersion) {
+        document.querySelectorAll(".changelog-dot").forEach(d => { d.hidden = false; });
+        const tourDone = (() => { try { return localStorage.getItem("mahad-portal-tour-v1") === "done"; } catch (_) { return false; } })();
+        setTimeout(showUpdateBanner, tourDone ? 900 : 3500);
+      }
     })();
   </script>
 </body>
