@@ -1916,7 +1916,7 @@
         <div class="live-head">
           <div>
             <div class="live-kicker"><span class="live-dot"></span> LIVE SCHEDULE</div>
-            <h2 id="live-title">Your class right now</h2>
+            <h2 id="live-title" hidden></h2>
             <p class="live-subtitle" id="live-subtitle">Automatically matched to the current New York time.</p>
           </div>
           <div class="live-clock">
@@ -2549,6 +2549,23 @@
       if (view === "calendar") renderCalendar();
     }
 
+    function addDaysIso(isoDate, days) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + days));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+    }
+
+    function getUpcomingExamInfo(isoDate, tzKey) {
+      for (let d = 1; d < 14; d++) {
+        const futureIso = addDaysIso(isoDate, d);
+        const ev = getCalendarEvent(futureIso, tzKey);
+        if (ev.type === "exam") {
+          return { daysAway: d, label: ev.label, isoDate: futureIso };
+        }
+      }
+      return null;
+    }
+
     function renderLive() {
       const cfg = tzConfig[currentTzKey];
       const now = getTzNow(cfg.tz);
@@ -2575,6 +2592,20 @@
       const uniqueActive = [...new Map(active.map(x => [`${x.subject}|${x.session}|${x.start}`,x])).values()];
       upcoming.sort((a,b)=>minutes(a.start)-minutes(b.start));
       const nextInfo = getNextClassInfo(cfg.schedule, now);
+      const upcomingExam = getUpcomingExamInfo(now.isoDate, currentTzKey);
+
+      const liveTitleEl = document.getElementById("live-title");
+      if (liveTitleEl) {
+        if (uniqueActive.length) {
+          liveTitleEl.hidden = false;
+          liveTitleEl.textContent = "Class has started — join fast!!";
+        } else if (!calEv.noClass && calEv.type !== "exam" && nextInfo && nextInfo.secondsUntil <= 900) {
+          liveTitleEl.hidden = false;
+          liveTitleEl.textContent = "Class is about to start — grab your notes!";
+        } else {
+          liveTitleEl.hidden = true;
+        }
+      }
 
       const clock = new Intl.DateTimeFormat("en-US",{
         timeZone:cfg.tz, hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true
@@ -2586,9 +2617,21 @@
 
       if (calEv.noClass) {
         const nextText = nextInfo ? `Next regular schedule: ${nextInfo.dayLabel} · ${rangeLabel(nextInfo.item)}` : "";
+        let headline = `No class today (${calEv.label}) — enjoy the breather!`;
+        let sub = `Reason: ${calEv.label}`;
+        let examPill = "";
+        if (upcomingExam) {
+          headline = "No class today — but you better be studying for your exams!!";
+          sub = `${upcomingExam.label} starts in ${upcomingExam.daysAway} day${upcomingExam.daysAway === 1 ? "" : "s"} (${calEv.label} today).`;
+          examPill = `<div class="countdown-pill" style="margin:10px auto 0;"><span class="countdown-dot"></span>Exams in ${upcomingExam.daysAway} day${upcomingExam.daysAway === 1 ? "" : "s"}</div>`;
+        } else if (calEv.type === "winter" || calEv.type === "ramadan" || calEv.type === "holiday") {
+          headline = `No class today — enjoy your ${calEv.label}!`;
+          sub = "Close the tabs, touch some grass, or quietly review a page or two.";
+        }
         host.innerHTML = `<div class="live-empty">
-          <div class="live-empty-title">There is no class today</div>
-          <div class="live-empty-reason">Reason: ${calEv.label}</div>
+          <div class="live-empty-title">${headline}</div>
+          <div class="live-empty-reason">${sub}</div>
+          ${examPill}
           ${nextText ? `<div class="live-empty-next">${nextText}</div>` : ""}
         </div>`;
         return;
@@ -2597,7 +2640,7 @@
       if (calEv.type === "exam" && !uniqueActive.length) {
         host.innerHTML = `<div class="live-empty">
           <div class="live-empty-title">Exam Day — ${calEv.label}</div>
-          <div class="live-empty-next">Check your eMahad Campus portal for exam instructions and timing.</div>
+          <div class="live-empty-next">Bismillah! Check your eMahad Campus portal for exam timing and instructions.</div>
         </div>`;
         return;
       }
